@@ -1,15 +1,15 @@
 {
-  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.2.1/schemas/spdx-schema.json",
-  "spdxVersion": "SPDX-2.2",
+  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.3/schemas/spdx-schema.json",
+  "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "documentNamespace": "https://spdx.org/spdxdocs/vcpkg-cmake-config-x64-windows-2026-07-21-868a57f1-dd2e-4cea-8882-4538d16ec631",
-  "name": "vcpkg-cmake-config:x64-windows@2026-07-21 e589140663802222f9a1b709e953481a9768e37e5553b3e5c5d7b434f352404d",
+  "documentNamespace": "https://spdx.org/spdxdocs/vcpkg-cmake-config-x64-windows-2026-07-21-341305a5-cba6-4c12-bf34-4530f43fd8be",
+  "name": "vcpkg-cmake-config:x64-windows@2026-07-21 5ec285f9207ce07390c22b53883a83e61e502ba896e6463bf0bc2d5d8fb750ef",
   "creationInfo": {
     "creators": [
-      "Tool: vcpkg-2025-11-19-da1f056dc0775ac651bea7e3fbbf4066146a55f3"
+      "Tool: vcpkg-2026-09-26-51bf87ca6e9bf3e622d84ff323bd202ab1ca0c0b"
     ],
-    "created": "2026-08-18T14:41:19Z"
+    "created": "2026-10-18T12:03:19Z"
   },
   "relationships": [
     {
@@ -73,16 +73,28 @@
       "name": "vcpkg-cmake-config",
       "SPDXID": "SPDXRef-port",
       "versionInfo": "2026-07-21",
-      "downloadLocation": "git+https://github.com/microsoft/vcpkg@51befcb03097f8d19c1c59f9ec3625e69d85322a",
+      "downloadLocation": "git+https://github.com/Microsoft/vcpkg@51befcb03097f8d19c1c59f9ec3625e69d85322a",
       "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "comment": "This is the port (recipe) consumed by vcpkg."
+      "comment": "This is the port (recipe) consumed by vcpkg.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:vcpkg/vcpkg-cmake-config@2026-07-21?triplet=x64-windows&vcs_url=git%2Bhttps%3A%2F%2Fgithub.com%2FMicrosoft%2Fvcpkg%4051befcb03097f8d19c1c59f9ec3625e69d85322a"
+        },
+        {
+          "referenceCategory": "PERSISTENT-ID",
+          "referenceType": "gitoid",
+          "referenceLocator": "gitoid:tree:sha1:51befcb03097f8d19c1c59f9ec3625e69d85322a"
+        }
+      ]
     },
     {
       "name": "vcpkg-cmake-config:x64-windows",
       "SPDXID": "SPDXRef-binary",
-      "versionInfo": "e589140663802222f9a1b709e953481a9768e37e5553b3e5c5d7b434f352404d",
+      "versionInfo": "5ec285f9207ce07390c22b53883a83e61e502ba896e6463bf0bc2d5d8fb750ef",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",

@@ -26,8 +26,8 @@ void Camera::Set(const float r, const Window& window) noexcept {
 	proj = DirectX::XMMatrixPerspectiveFovLH(
 		DirectX::XM_PIDIV4,			// 視野角
 		static_cast<float>(size.first) / static_cast<float>(size.second),   // アスペクト比
-		0.1f,						// ニアクリップ
-		100.0f						// ファークリップ
+		1.0f,						// ニアクリップ
+		50.0f						// ファークリップ
 	);
 }
 
@@ -69,7 +69,7 @@ void Camera::Update(const DirectX::XMFLOAT3 playerPos) noexcept {
 	DirectX::XMVECTOR pos = DirectX::XMVectorAdd(target, cameraOffset);
 	DirectX::XMVECTOR up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
-	pos = { 0,10,-20 };
+	pos = { 0,10,20 };
 
 	//ビューの計算
 	view = DirectX::XMMatrixLookAtLH(

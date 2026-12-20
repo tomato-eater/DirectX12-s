@@ -34,7 +34,8 @@
 	}
 	//PolyShader.hlsl
 	//BasicShader.hlsl
-	if (!shader.Create(L"Code/Shader/HLSL/BasicShader.hlsl")) {
+	//BasicShader2.hlsl
+	if (!shader.Create(L"Code/Shader/HLSL/BasicShader2.hlsl")) {
 		assert(false && "シェーダー取得_失敗");
 		return false;
 	}
@@ -44,7 +45,7 @@
 		return false;
 	}
 	//パイプラインステート作成
-	if (!pipeLine.Create(shader, Structure::Model2D::Layout(), dxgiDevice, rootSig, 2, true)) {
+	if (!pipeLine.Create(shader, Structure::Model3D_glb::Layout(), dxgiDevice, rootSig, 2, true)) {
 		assert(false && "パイプラインステート作成_失敗");
 		return false;
 	}
@@ -68,12 +69,9 @@
 	object.Set({ 0, 0, 0 }, { 0, 0, 0 }, { 0.1f, 0.1f, 0.1f });
 
 	
-	if (!poly.Create(dxgiDevice, comm_fence, L"Assets/Image/TestImage2.png")) {
-		assert(false && "ポリゴン作成_失敗");
-		return false;
-	}
-	
-	if (!glbModel.Create(L"Assets/Model/Chocobo001_11k.glb", dxgiDevice, comm_fence)) {
+
+	//sssssssssss	Chocobo001_11k
+	if (!glbModel.Create(L"Assets/Model/sssssssssss.glb", dxgiDevice, comm_fence)) {
 		assert(false && "glbモデル読み込み_失敗");
 		return false;
 	}

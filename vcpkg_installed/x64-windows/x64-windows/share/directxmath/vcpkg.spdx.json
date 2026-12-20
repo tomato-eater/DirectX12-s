@@ -1,15 +1,15 @@
 {
-  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.2.1/schemas/spdx-schema.json",
-  "spdxVersion": "SPDX-2.2",
+  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.3/schemas/spdx-schema.json",
+  "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "documentNamespace": "https://spdx.org/spdxdocs/directxmath-x64-windows-2026-06-12-d1cb5dee-78d0-41e3-9fc3-1810e93a3721",
-  "name": "directxmath:x64-windows@2026-06-12 52ca6a103470e89fd4e59eacd1e5949e49d29505724197aed6ceb13737eb64e5",
+  "documentNamespace": "https://spdx.org/spdxdocs/directxmath-x64-windows-2026-06-12-4772d03e-f042-412f-9f86-499e20a56ea4",
+  "name": "directxmath:x64-windows@2026-06-12 6d8f258f0a0e52e698591d4d263c3fbdb3d253b13172e7f854975bc54e306c00",
   "creationInfo": {
     "creators": [
-      "Tool: vcpkg-2025-11-19-da1f056dc0775ac651bea7e3fbbf4066146a55f3"
+      "Tool: vcpkg-2026-09-26-51bf87ca6e9bf3e622d84ff323bd202ab1ca0c0b"
     ],
-    "created": "2026-08-24T12:32:40Z"
+    "created": "2026-10-18T12:03:37Z"
   },
   "relationships": [
     {
@@ -131,6 +131,11 @@
       "spdxElementId": "SPDXRef-binary",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-binary-file-17"
+    },
+    {
+      "spdxElementId": "SPDXRef-binary",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-binary-file-18"
     }
   ],
   "packages": [
@@ -138,18 +143,30 @@
       "name": "directxmath",
       "SPDXID": "SPDXRef-port",
       "versionInfo": "2026-06-12",
-      "downloadLocation": "git+https://github.com/microsoft/vcpkg@46a960c8f364162407b24f188a2aeea4608f4cf7",
+      "downloadLocation": "git+https://github.com/Microsoft/vcpkg@46a960c8f364162407b24f188a2aeea4608f4cf7",
       "homepage": "https://github.com/Microsoft/DirectXMath",
       "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "description": "DirectXMath SIMD C++ math library",
-      "comment": "This is the port (recipe) consumed by vcpkg."
+      "comment": "This is the port (recipe) consumed by vcpkg.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:vcpkg/directxmath@2026-06-12?triplet=x64-windows&vcs_url=git%2Bhttps%3A%2F%2Fgithub.com%2FMicrosoft%2Fvcpkg%4046a960c8f364162407b24f188a2aeea4608f4cf7"
+        },
+        {
+          "referenceCategory": "PERSISTENT-ID",
+          "referenceType": "gitoid",
+          "referenceLocator": "gitoid:tree:sha1:46a960c8f364162407b24f188a2aeea4608f4cf7"
+        }
+      ]
     },
     {
       "name": "directxmath:x64-windows",
       "SPDXID": "SPDXRef-binary",
-      "versionInfo": "52ca6a103470e89fd4e59eacd1e5949e49d29505724197aed6ceb13737eb64e5",
+      "versionInfo": "6d8f258f0a0e52e698591d4d263c3fbdb3d253b13172e7f854975bc54e306c00",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
@@ -158,32 +175,17 @@
     },
     {
       "SPDXID": "SPDXRef-resource-0",
-      "name": "Microsoft/DirectXMath",
-      "downloadLocation": "git+https://github.com/Microsoft/DirectXMath@jun2026",
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
       "checksums": [
         {
           "algorithm": "SHA512",
           "checksumValue": "47003d3c223e0b99f99346f0f6f971df1cab319dc975479b12a8b353022de603293761e1da78e811b824e649ec935de07b54c0abff308d4b0fcea05b7732e494"
         }
-      ]
-    },
-    {
-      "SPDXID": "SPDXRef-resource-1",
-      "name": "sal.h",
-      "packageFileName": "sal.h",
-      "downloadLocation": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.2/src/coreclr/pal/inc/rt/sal.h",
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "git+https://github.com/Microsoft/DirectXMath@jun2026",
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
-      "checksums": [
-        {
-          "algorithm": "SHA512",
-          "checksumValue": "8085f67bfa4ce01ae89461cadf72454a9552fde3f08b2dcc3de36b9830e29ce7a6192800f8a5cb2a66af9637be0017e85719826a4cfdade508ae97f319e0ee8e"
-        }
-      ]
+      "name": "Microsoft/DirectXMath"
     }
   ],
   "files": [
@@ -421,7 +423,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "270e1cd1e983a18267e16601da009509dfdd145936cc8d0d57152ab4531ce5a5"
+          "checksumValue": "b3b636e3f25397122c88f00ccc66f0eaed6da895cea9135eb120ae908bdc8877"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -440,8 +442,20 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./share/pkgconfig/DirectXMath.pc",
+      "fileName": "./share/directxmath/vcpkg-spdx-resources.json",
       "SPDXID": "SPDXRef-binary-file-17",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f7b0e8e4e45e27046aa34a053fe8fd523b76e4d267074e9da55549117ca4c340"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./share/pkgconfig/DirectXMath.pc",
+      "SPDXID": "SPDXRef-binary-file-18",
       "checksums": [
         {
           "algorithm": "SHA256",

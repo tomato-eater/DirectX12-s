@@ -1,15 +1,15 @@
 {
-  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.2.1/schemas/spdx-schema.json",
-  "spdxVersion": "SPDX-2.2",
+  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.3/schemas/spdx-schema.json",
+  "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "documentNamespace": "https://spdx.org/spdxdocs/fastgltf-x64-windows-0.9.0-cc74269c-655c-489c-a076-a50d907b8a5b",
-  "name": "fastgltf:x64-windows@0.9.0 ee90aa03984f01e59da68e7b00411321dd6eb9ec4bdb4462dadfaf86b276c8cc",
+  "documentNamespace": "https://spdx.org/spdxdocs/fastgltf-x64-windows-0.9.0-ca8cc7fa-5cd7-4f7c-9998-80f3abb66547",
+  "name": "fastgltf:x64-windows@0.9.0 a9c4640230fc247d826443ab8d6843559337d916dabc57fbf1c73636c96cac98",
   "creationInfo": {
     "creators": [
-      "Tool: vcpkg-2025-11-19-da1f056dc0775ac651bea7e3fbbf4066146a55f3"
+      "Tool: vcpkg-2026-09-26-51bf87ca6e9bf3e622d84ff323bd202ab1ca0c0b"
     ],
-    "created": "2026-08-27T14:36:53Z"
+    "created": "2026-10-18T12:04:53Z"
   },
   "relationships": [
     {
@@ -131,6 +131,11 @@
       "spdxElementId": "SPDXRef-binary",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-binary-file-19"
+    },
+    {
+      "spdxElementId": "SPDXRef-binary",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-binary-file-20"
     }
   ],
   "packages": [
@@ -138,18 +143,30 @@
       "name": "fastgltf",
       "SPDXID": "SPDXRef-port",
       "versionInfo": "0.9.0",
-      "downloadLocation": "git+https://github.com/microsoft/vcpkg@711af0690ff761db0fd1e35c1645f2bd00bb90ad",
+      "downloadLocation": "git+https://github.com/Microsoft/vcpkg@711af0690ff761db0fd1e35c1645f2bd00bb90ad",
       "homepage": "https://github.com/spnda/fastgltf",
       "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "description": "A modern C++17 glTF 2.0 library focused on speed, correctness, and usability",
-      "comment": "This is the port (recipe) consumed by vcpkg."
+      "comment": "This is the port (recipe) consumed by vcpkg.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:vcpkg/fastgltf@0.9.0?triplet=x64-windows&vcs_url=git%2Bhttps%3A%2F%2Fgithub.com%2FMicrosoft%2Fvcpkg%40711af0690ff761db0fd1e35c1645f2bd00bb90ad"
+        },
+        {
+          "referenceCategory": "PERSISTENT-ID",
+          "referenceType": "gitoid",
+          "referenceLocator": "gitoid:tree:sha1:711af0690ff761db0fd1e35c1645f2bd00bb90ad"
+        }
+      ]
     },
     {
       "name": "fastgltf:x64-windows",
       "SPDXID": "SPDXRef-binary",
-      "versionInfo": "ee90aa03984f01e59da68e7b00411321dd6eb9ec4bdb4462dadfaf86b276c8cc",
+      "versionInfo": "a9c4640230fc247d826443ab8d6843559337d916dabc57fbf1c73636c96cac98",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
@@ -158,17 +175,17 @@
     },
     {
       "SPDXID": "SPDXRef-resource-0",
-      "name": "spnda/fastgltf",
-      "downloadLocation": "git+https://github.com/spnda/fastgltf@v0.9.0",
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
       "checksums": [
         {
           "algorithm": "SHA512",
           "checksumValue": "b18162eb8a1631d9a28ed97961ac8f08d6aa2797f2bf035a470660cfd052f25c2bd47b77ce2c3f5367d5006c706cf6e00a710c14a25ad5e02b619430ea076882"
         }
-      ]
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "git+https://github.com/spnda/fastgltf@v0.9.0",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "spnda/fastgltf"
     }
   ],
   "files": [
@@ -202,7 +219,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "ca5e1d1fd23b8a3bcf10ae00ff74690a5fba1bfdce8dd91cdd5147205fd1f5c3"
+          "checksumValue": "673e6e4b94441f007e4af1ca9745695080a46e3aa9a4c60b387aeb68b49837ea"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -214,7 +231,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "80b91a4c0372601c1fc37364c0144172a9e7950e378997f1d66d4ea562a948d5"
+          "checksumValue": "c1a101ecd7dfdc00ad5b888cc1aff24cef80e4be805545340341c5536a455a30"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -238,7 +255,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "e34c72e65d2f354779e1f5ce248cb45e0acf987cf95cbf51f559588bc00f5233"
+          "checksumValue": "7442b8f805dd6afea62d3beaed4180691c30b3e51053ad3e0fa436eb4008a88a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -250,7 +267,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "391824271a249bf7ec42b3c96d60693969021953176c67ba2ba1413464a47b80"
+          "checksumValue": "6dbf0c8c6051d133982a0f0a1bea3434b0d01f3840dfcd0d50dc80e0955a2d6f"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -262,7 +279,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "5908c15402cc7ed8ac0e2046c7f8c30fab46d5e6781647dc92f4f1fb0d79dae6"
+          "checksumValue": "535d483612c300426d522c91048495445595b7114198e1b7ca2dbc7007f27ebb"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -370,7 +387,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8635bc2fffbad96a120ecce3599320195a5496ab1daaf51b640b635bb91ab87e"
+          "checksumValue": "6c70c7250b672e2b98e1af9b733b9bee72286a96e5bef9597960cb197310d474"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -418,7 +435,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "34b297dc4357390875f0d901d11101118d05e53575d43f25f586d1a3a5766327"
+          "checksumValue": "ef4ae059f14e51e7cb6182258503ccde6d4ad7aac0a3f7f918bee0d167069746"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -431,6 +448,18 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "6963aa43c7b80f30543a1b454f927e94958f5c0e190865846ef8def63ae54851"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./share/fastgltf/vcpkg-spdx-resources.json",
+      "SPDXID": "SPDXRef-binary-file-20",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "52361ac7a275133fcb7fdf0261a70ee2da3fea2fa14dc936c4df302696343ec1"
         }
       ],
       "licenseConcluded": "NOASSERTION",

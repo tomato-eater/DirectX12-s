@@ -1,15 +1,15 @@
 {
-  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.2.1/schemas/spdx-schema.json",
-  "spdxVersion": "SPDX-2.2",
+  "$schema": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.3/schemas/spdx-schema.json",
+  "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "documentNamespace": "https://spdx.org/spdxdocs/simdjson-x64-windows-4.6.7-79a48d3a-680d-4010-9f7e-c6150114526c",
-  "name": "simdjson:x64-windows@4.6.7 ffb8d252bcdf287825aed9f8906ad7244ebd56bfb5e19e4a5157daef0e8079f3",
+  "documentNamespace": "https://spdx.org/spdxdocs/simdjson-x64-windows-4.6.7-0fa8ddfc-6934-4cc0-80a2-253eb5be03c5",
+  "name": "simdjson:x64-windows@4.6.7 e1d5ef1e08b29cdc2e9ec1c822b7c2e7694a36cdc3c3e9420b3f5c796e9704c8",
   "creationInfo": {
     "creators": [
-      "Tool: vcpkg-2025-11-19-da1f056dc0775ac651bea7e3fbbf4066146a55f3"
+      "Tool: vcpkg-2026-09-26-51bf87ca6e9bf3e622d84ff323bd202ab1ca0c0b"
     ],
-    "created": "2026-08-27T14:36:39Z"
+    "created": "2026-10-18T12:04:36Z"
   },
   "relationships": [
     {
@@ -111,6 +111,11 @@
       "spdxElementId": "SPDXRef-binary",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-binary-file-15"
+    },
+    {
+      "spdxElementId": "SPDXRef-binary",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-binary-file-16"
     }
   ],
   "packages": [
@@ -118,18 +123,30 @@
       "name": "simdjson",
       "SPDXID": "SPDXRef-port",
       "versionInfo": "4.6.7",
-      "downloadLocation": "git+https://github.com/microsoft/vcpkg@c022afbbd4623964e51271466e879a778a973de0",
+      "downloadLocation": "git+https://github.com/Microsoft/vcpkg@c022afbbd4623964e51271466e879a778a973de0",
       "homepage": "https://simdjson.org/",
       "licenseConcluded": "(Apache-2.0 OR MIT) AND BSD-3-Clause AND BSL-1.0",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "description": "An extremely fast JSON library that can parse gigabytes of JSON per second",
-      "comment": "This is the port (recipe) consumed by vcpkg."
+      "comment": "This is the port (recipe) consumed by vcpkg.",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:vcpkg/simdjson@4.6.7?triplet=x64-windows&vcs_url=git%2Bhttps%3A%2F%2Fgithub.com%2FMicrosoft%2Fvcpkg%40c022afbbd4623964e51271466e879a778a973de0"
+        },
+        {
+          "referenceCategory": "PERSISTENT-ID",
+          "referenceType": "gitoid",
+          "referenceLocator": "gitoid:tree:sha1:c022afbbd4623964e51271466e879a778a973de0"
+        }
+      ]
     },
     {
       "name": "simdjson:x64-windows",
       "SPDXID": "SPDXRef-binary",
-      "versionInfo": "ffb8d252bcdf287825aed9f8906ad7244ebd56bfb5e19e4a5157daef0e8079f3",
+      "versionInfo": "e1d5ef1e08b29cdc2e9ec1c822b7c2e7694a36cdc3c3e9420b3f5c796e9704c8",
       "downloadLocation": "NONE",
       "licenseConcluded": "(Apache-2.0 OR MIT) AND BSD-3-Clause AND BSL-1.0",
       "licenseDeclared": "NOASSERTION",
@@ -138,17 +155,17 @@
     },
     {
       "SPDXID": "SPDXRef-resource-0",
-      "name": "simdjson/simdjson",
-      "downloadLocation": "git+https://github.com/simdjson/simdjson@v4.6.7",
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "copyrightText": "NOASSERTION",
       "checksums": [
         {
           "algorithm": "SHA512",
           "checksumValue": "2ae72d7a63f997e9a0bd61d0ae5104bfd61654190ff4710caa35477d7fdb84918bf081203b7aff1230f2c2aa20bde64c543fce345fa179134067d657a2623683"
         }
-      ]
+      ],
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "git+https://github.com/simdjson/simdjson@v4.6.7",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "simdjson/simdjson"
     }
   ],
   "files": [
@@ -182,7 +199,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "544c7fc0409dcdc30b2851664289778dcb53c6c6a6a575b13ed8d8c4a2d3234d"
+          "checksumValue": "9f6efb269fa9307313d0459ca84ec02c246d9ec334de7d6f1ca46d89f1a6a83b"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -194,7 +211,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c7cbb83e5118924bab7c49cec471612e04e02c293f6a2fb4c69ffb6b50051b24"
+          "checksumValue": "2efd7d56b2d8cf463f9454c3e824a062854de89677e50049a14ebf647ca596ee"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -218,7 +235,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8b176cb89e95ab0dde96531e6b81bb48eeeed416e70f24f0ff4494cf12485786"
+          "checksumValue": "c422c15293057683d6cefec24f3bde5b6a6cf4c3dd285ec793e11afd40bf390b"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -230,7 +247,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "996c79f00df1cbdee646ecc231f9b584285396ef57174a76295f3777b9d51bf3"
+          "checksumValue": "51652a81cceae73991148b9428f899b09da78193fd0bc97447c054cd0c1d3784"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -254,7 +271,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8f5f3d54917dc1414c388c9bba03e5ed6b13b6c8f6954dcccbead3549497d15d"
+          "checksumValue": "e6c42b57e3263a8f4bc7a15ec8cb45707e6529430b7c82f1212c133c9ba45aa1"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -290,7 +307,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "e7e52718dd7b79ff47038f3e6d899e66b7b0aa5e0d4df95db645d38dda234711"
+          "checksumValue": "02d30cb24bfd8b1896617af6dc99ee77a2baceeb19622106fe3eabe813778ba6"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -362,7 +379,19 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "751d154691aa64c953502f79283ef797fe392902657c487d0c028dcd475c3b67"
+          "checksumValue": "5e9dfacfc6e9ea2ca3b13e1ab8f6e67539c696b55a5f336229278de1495cb5ec"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./share/simdjson/vcpkg-spdx-resources.json",
+      "SPDXID": "SPDXRef-binary-file-16",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a22fbe4e253550b686d9fe6e33679d92ca0a426bfc632e2d1203bfbe6087b139"
         }
       ],
       "licenseConcluded": "NOASSERTION",

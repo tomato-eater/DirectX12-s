@@ -13,6 +13,7 @@
 struct RenderMesh {
 	D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};	//頂点バッファービュー
 	D3D12_VERTEX_BUFFER_VIEW texCoordView{};		//UVバッファービュー
+	D3D12_VERTEX_BUFFER_VIEW normalView{};			//法線バッファービュー
 	D3D12_INDEX_BUFFER_VIEW indexBufferView{};		//指数バッファービュー
 	UINT indexCount{};	//インデックス数
 	std::optional<UINT> heapNum{};	//使用しているヒープの番号

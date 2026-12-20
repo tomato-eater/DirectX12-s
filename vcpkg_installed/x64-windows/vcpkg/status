@@ -2,14 +2,14 @@ Package: vcpkg-cmake-config
 Version: 2026-07-21
 Architecture: x64-windows
 Multi-Arch: same
-Abi: e589140663802222f9a1b709e953481a9768e37e5553b3e5c5d7b434f352404d
+Abi: 5ec285f9207ce07390c22b53883a83e61e502ba896e6463bf0bc2d5d8fb750ef
 Status: install ok installed
 
 Package: vcpkg-cmake
 Version: 2025-08-07
 Architecture: x64-windows
 Multi-Arch: same
-Abi: 8b86056e0f078fbec5ef6989f6f5618c5ef6d5ef31672068d0dd3cff7f41f548
+Abi: f428af3960f2ea145544afeb9d418b2de033be3a9ba1be38159cbd6fc2523258
 Status: install ok installed
 
 Package: directxmath
@@ -17,7 +17,7 @@ Version: 2026-06-12
 Depends: vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: 52ca6a103470e89fd4e59eacd1e5949e49d29505724197aed6ceb13737eb64e5
+Abi: 6d8f258f0a0e52e698591d4d263c3fbdb3d253b13172e7f854975bc54e306c00
 Description: DirectXMath SIMD C++ math library
 Status: install ok installed
 
@@ -26,7 +26,7 @@ Version: 2026-05-07
 Depends: directxmath, vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: 0116e7d7e9b2f3db2efb67cc5cdae67df520b16d3ee07c07bbf15839ec50abae
+Abi: d3cbe176573ab866daba19ef00f70e329d619235bcf98f0e705aa44cba1ed5a9
 Description: DirectXTex texture processing library
 Default-Features: dx11
 Status: install ok installed
@@ -43,7 +43,7 @@ Version: 4.6.7
 Depends: vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: ffb8d252bcdf287825aed9f8906ad7244ebd56bfb5e19e4a5157daef0e8079f3
+Abi: e1d5ef1e08b29cdc2e9ec1c822b7c2e7694a36cdc3c3e9420b3f5c796e9704c8
 Description: An extremely fast JSON library that can parse gigabytes of JSON per second
 Default-Features: deprecated, exceptions, threads, utf8-validation
 Status: install ok installed
@@ -81,7 +81,7 @@ Version: 0.9.0
 Depends: simdjson, vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: ee90aa03984f01e59da68e7b00411321dd6eb9ec4bdb4462dadfaf86b276c8cc
+Abi: a9c4640230fc247d826443ab8d6843559337d916dabc57fbf1c73636c96cac98
 Description: A modern C++17 glTF 2.0 library focused on speed, correctness, and usability
 Status: install ok installed
 
