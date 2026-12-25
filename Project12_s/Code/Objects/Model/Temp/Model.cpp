@@ -1,4 +1,4 @@
-#include "Model.h"
+ï»¿#include "Model.h"
 
 #include <cassert>
 
@@ -8,7 +8,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-//ƒq[ƒv‚Ìİ’è
+//ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
 D3D12_HEAP_PROPERTIES SetHeapProp(const D3D12_HEAP_TYPE type) {
     D3D12_HEAP_PROPERTIES prop{
         .Type = type,
@@ -19,7 +19,7 @@ D3D12_HEAP_PROPERTIES SetHeapProp(const D3D12_HEAP_TYPE type) {
     return prop;
 }
 
-//ƒŠƒ\[ƒX‚Ìİ’è
+//ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
 D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     D3D12_RESOURCE_DESC desc{
         .Dimension = D3D12_RESOURCE_DIMENSION_BUFFER,
@@ -34,33 +34,40 @@ D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     return desc;
 }
 
-//ƒoƒbƒtƒ@[ì¬
-//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒg_ƒtƒFƒ“ƒXQÆ@ƒf[ƒ^ƒ|ƒCƒ“ƒ^[@ƒf[ƒ^ƒTƒCƒY@’¸“_/w”_ƒoƒbƒtƒ@[@ƒAƒbƒvƒ[ƒh—pƒoƒbƒtƒ@\
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆ_ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+/// <param name="pData">ãƒ‡ãƒ¼ã‚¿ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+/// <param name="dataSize">ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚º</param>
+/// <param name="buffer">é ‚ç‚¹/æŒ‡æ•°_ãƒãƒƒãƒ•ã‚¡ãƒ¼</param>
+/// <param name="upBuffer">ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ç”¨ãƒãƒƒãƒ•ã‚¡â€•</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Model::CreateBuffer(const DXGIDevice& dxgiDevice, const Comm_Fence& comm_fence, const void* pData, const UINT64 dataSize, ComPtr<ID3D12Resource>& buffer, ComPtr<ID3D12Resource>& upBuffer) noexcept {
     auto hProp = SetHeapProp(D3D12_HEAP_TYPE_DEFAULT);
     auto rDesc = SetResourceDesc(dataSize);
-    //ƒoƒbƒtƒ@[ì¬
+    //ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&buffer)))) {
-        assert(false && "ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
 
     auto upProp = SetHeapProp(D3D12_HEAP_TYPE_UPLOAD);
-    //ƒAƒbƒvƒ[ƒhƒoƒbƒtƒ@[ì¬
+    //ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&upProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&upBuffer)))) {
-        assert(false && "ƒAƒbƒvƒ[ƒhƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒ}ƒbƒv
+    //ãƒãƒƒãƒ—
     void* pMapData{};
     if (FAILED(upBuffer->Map(0, nullptr, &pMapData))) {
-        assert(false && "ƒ}ƒbƒv_¸”s");
+        assert(false && "ãƒãƒƒãƒ—_å¤±æ•—");
         return false;
     }
     std::memcpy(pMapData, pData, dataSize);
     upBuffer->Unmap(0, nullptr);
-    //ƒRƒs[
+    //ã‚³ãƒ”ãƒ¼
     comm_fence.List().ResourceBarrier(buffer, D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_COPY_DEST);
     comm_fence.List().Get()->CopyBufferRegion(buffer.Get(), 0, upBuffer.Get(), 0, dataSize);
     comm_fence.List().ResourceBarrier(buffer, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER);
@@ -68,13 +75,21 @@ D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     return true;
 }
 
-//ƒeƒNƒXƒ`ƒƒ\ƒoƒbƒtƒ@[ì¬
-//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒg_ƒtƒFƒ“ƒXQÆ@ƒƒ^ƒf[ƒ^@ƒCƒ[ƒW@ƒeƒNƒXƒ`ƒƒ\ƒoƒbƒtƒ@[@ƒAƒbƒvƒ[ƒh—pƒoƒbƒtƒ@\
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆ_ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+/// <param name="metadata">ãƒ¡ã‚¿ãƒ‡ãƒ¼ã‚¿</param>
+/// <param name="image">ã‚¤ãƒ¡ãƒ¼ã‚¸</param>
+/// <param name="buffer">ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒãƒƒãƒ•ã‚¡ãƒ¼</param>
+/// <param name="upBuffe">ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ç”¨ãƒãƒƒãƒ•ã‚¡â€•</param>
+/// <param name="heapNum">ãƒ’ãƒ¼ãƒ—ç•ªå·</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Model::CreateTexture(const DXGIDevice& dxgiDevice, const Comm_Fence& comm_fence, const DirectX::TexMetadata& metadata, const DirectX::Image& image, ComPtr<ID3D12Resource>& buffer, ComPtr<ID3D12Resource>& upBuffer, std::optional<UINT>& heapNum) noexcept {
-    //ƒq[ƒv‚Ìİ’è
+    //ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
     auto hTexProp = SetHeapProp(D3D12_HEAP_TYPE_DEFAULT);
-    //ƒŠƒ\[ƒX‚Ìİ’è
+    //ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
     D3D12_RESOURCE_DESC rDesc{};
     rDesc.Dimension = static_cast<D3D12_RESOURCE_DIMENSION>(metadata.dimension);
     rDesc.Width = metadata.width;
@@ -85,12 +100,12 @@ D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     rDesc.SampleDesc = { 1, 0 };
     rDesc.Layout = D3D12_TEXTURE_LAYOUT_UNKNOWN;
     rDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
-    //ƒeƒNƒXƒ`ƒƒ[ƒoƒbƒtƒ@[ì¬
+    //ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hTexProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_COPY_DEST, nullptr, IID_PPV_ARGS(&buffer)))) {
-        assert(false && "’¸“_ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //‰æ‘œî•ñ‚ğæ“¾
+    //ç”»åƒæƒ…å ±ã‚’å–å¾—
     D3D12_PLACED_SUBRESOURCE_FOOTPRINT layout{};
     UINT numRows = 0;
     UINT64 rowSizeInBytes = 0;
@@ -107,15 +122,15 @@ D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     rDesc.SampleDesc = { 1, 0 };
     rDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
     rDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
-    //ƒAƒbƒvƒ[ƒh—pƒoƒbƒtƒ@[ì¬
+    //ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ç”¨ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&upProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&upBuffer)))) {
-        assert(false && "ƒAƒbƒvƒ[ƒh—pƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ç”¨ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒ}ƒbƒv
+    //ãƒãƒƒãƒ—
     BYTE* pMapTex{};
     if (FAILED(upBuffer->Map(0, nullptr, reinterpret_cast<void**>(&pMapTex)))) {
-        assert(false && "ƒ}ƒbƒv_¸”s");
+        assert(false && "ãƒãƒƒãƒ—_å¤±æ•—");
         return false;
     }
     const BYTE* pSrcMem = image.pixels;
@@ -123,20 +138,20 @@ D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
         std::memcpy(pMapTex + (y * layout.Footprint.RowPitch), pSrcMem + (y * image.rowPitch), rowSizeInBytes);
     }
     upBuffer->Unmap(0, nullptr);
-    //ƒAƒbƒvƒ[ƒhƒƒP[ƒVƒ‡ƒ“
+    //ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ­ã‚±ãƒ¼ã‚·ãƒ§ãƒ³
     D3D12_TEXTURE_COPY_LOCATION upLocation{};
     upLocation.pResource = upBuffer.Get();
     upLocation.Type = D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT;
     upLocation.PlacedFootprint = layout;
-    //ƒeƒNƒXƒ`ƒƒ\ƒƒP[ƒVƒ‡ƒ“
+    //ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒ­ã‚±ãƒ¼ã‚·ãƒ§ãƒ³
     D3D12_TEXTURE_COPY_LOCATION texLocation{};
     texLocation.pResource = buffer.Get();
     texLocation.Type = D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX;
     texLocation.SubresourceIndex = 0;
-    //ƒRƒs[
+    //ã‚³ãƒ”ãƒ¼
     comm_fence.List().Get()->CopyTextureRegion(&texLocation, 0, 0, 0, &upLocation, nullptr);
     comm_fence.List().ResourceBarrier(buffer.Get(), D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
-    //ƒVƒF[ƒ_[‚Æ‚Ì•R‚Ã‚¯
+    //ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¨ã®ç´ã¥ã‘
     D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
     srvDesc.Format = metadata.format;
     srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
@@ -146,7 +161,7 @@ D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     auto handle = HeapManager::Ins().GetHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV)->GetCPUDescriptorHandleForHeapStart();
     const auto heapNumOp = HeapManager::Ins().GetNum(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
     if (!heapNumOp.has_value()) {
-        assert(false && "CSUƒq[ƒvŠm•Û_¸”s");
+        assert(false && "CSUãƒ’ãƒ¼ãƒ—ç¢ºä¿_å¤±æ•—");
         return false;
     }
     heapNum = heapNumOp.value();

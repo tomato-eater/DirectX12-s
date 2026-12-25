@@ -1,41 +1,67 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../Const/ConstantBuffer.h"
 
 #include "../../DirectX/CommandList.h"
 
-//ƒvƒŒƒCƒ„[ŠÇ—ƒNƒ‰ƒX
-class GameObject final {
-	ConstantBuffer<ObjectData> constant{};	//’è”ƒoƒbƒtƒ@[ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
+/// <summary>
+/// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹ã€€ä»Šå›ã¯Playerã¨ã—ã¦ä½¿ç”¨
+/// </summary>
+class GameObject {
+	ConstantBuffer<ObjectData> constant{};	//å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	DirectX::XMMATRIX world{};	//s—ñ
+	DirectX::XMMATRIX world{};	//è¡Œåˆ—
 
-	DirectX::XMFLOAT3 position{};	//ˆÊ’u
-	DirectX::XMFLOAT3 rotation{};	//‰ñ“]
-	DirectX::XMFLOAT3 scale{};		//Ú“x
+	DirectX::XMFLOAT3 position{};	//ä½ç½®
+	DirectX::XMFLOAT3 rotation{};	//å›è»¢
+	DirectX::XMFLOAT3 scale{};		//å°ºåº¦
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	GameObject() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~GameObject() = default;
 
-	//ƒJƒƒ‰ì¬
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ã‚«ãƒ¡ãƒ©ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice) noexcept;
 
-	//À•W“™‚Ìİ’è
-	//êŠ@‰ñ“]@Ú“x
+	/// <summary>
+	/// åº§æ¨™ç­‰ã®è¨­å®š
+	/// </summary>
+	/// <param name="p">åº§æ¨™</param>
+	/// <param name="r">å›è»¢</param>
+	/// <param name="s">ã‚¹ã‚±ãƒ¼ã‚¹</param>
 	void Set(DirectX::XMFLOAT3 p, DirectX::XMFLOAT3 r, DirectX::XMFLOAT3 s) noexcept;
 
-	//XV
+	/// <summary>
+	/// æ›´æ–°
+	/// </summary>
 	void Update() noexcept;
 
-	//ƒ}ƒbƒv
-	//DXGIƒfƒoƒCƒXQÆ
+	/// <summary>
+	/// æƒ…å ±ã®æ›´æ–°
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 	void Map(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept;
 
-	//ƒ|ƒWƒVƒ‡ƒ“‚Ìæ“¾
+	/// <summary>
+	/// åº§æ¨™ã®å–å¾—
+	/// </summary>
+	/// <returns>åº§æ¨™</returns>
 	[[nodiscard]] DirectX::XMFLOAT3 GetPos() const noexcept;
 
-	//ƒq[ƒv”Ô†æ“¾
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ç•ªå·å–å¾—
+	/// </summary>
+	/// <returns>ä½¿ç”¨ã—ã¦ã„ã‚‹ãƒ’ãƒ¼ãƒ—ç•ªå·</returns>
 	[[nodiscard]] UINT GetNum() const noexcept;
 };

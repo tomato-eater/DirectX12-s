@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <vector>
 #include <unordered_map>
@@ -7,75 +7,114 @@
 
 #include "DXGIDevice.h"
 
-//ƒq[ƒvŠÇ—ƒNƒ‰ƒX@ƒVƒ“ƒOƒ‹ƒgƒ“
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ç®¡ç†ã‚¯ãƒ©ã‚¹ã€€ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ãƒ‘ã‚¿ãƒ¼ãƒ³
+/// </summary>
 class HeapManager final {
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	HeapManager() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~HeapManager() = default;
 
+	//ã‚³ãƒ”ãƒ¼ç¦æ­¢
 	HeapManager(const HeapManager&) = default;
 	HeapManager& operator=(const HeapManager&) = default;
+	//ãƒ ãƒ¼ãƒ–ç¦æ­¢
 	HeapManager(HeapManager&&) = default;
 	HeapManager& operator=(HeapManager&&) = default;
 
-	//ƒq[ƒv§ŒäƒNƒ‰ƒX
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—åˆ¶å¾¡ã‚¯ãƒ©ã‚¹
+	/// </summary>
 	class Heap final {
-		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> heap{};	//ƒq[ƒv
-		std::vector<bool> free{};	//‹ó‚«ƒq[ƒv
+		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> heap{};	//ãƒ’ãƒ¼ãƒ—
+		std::vector<bool> free{};	//ç©ºããƒ’ãƒ¼ãƒ—
 
 	public:
 		Heap() = default;
 		~Heap() = default;
 
-		//ƒq[ƒvì¬
-		//ƒfƒoƒCƒX‚Ìƒ|ƒCƒ“ƒ^[@ƒq[ƒv‘®«@ƒq[ƒv”@ƒVƒF[ƒ_[‚©‚ç‚ÌQÆ‚ğ‰Â”\‚É‚·‚é‚©
-		//ì¬¬Œ÷Atrue
+		/// <summary>
+		/// ãƒ’ãƒ¼ãƒ—ã®ä½œæˆ
+		/// </summary>
+		/// <param name="device">ãƒ‡ãƒã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+		/// <param name="type">ãƒ’ãƒ¼ãƒ—å±æ€§</param>
+		/// <param name="num">ä½œæˆã™ã‚‹ãƒ’ãƒ¼ãƒ—æ•°</param>
+		/// <param name="shaderVisible">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‹ã‚‰ã®å‚ç…§ã‚’å¯èƒ½ã«ã™ã‚‹ã‹</param>
+		/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 		[[nodiscard]] bool Set(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_TYPE type, const UINT num, const bool shaderVisible) noexcept;
 
-		//ƒq[ƒv‚Ìæ“¾
-		//ƒq[ƒv‚Ìƒ|ƒCƒ“ƒ^[
+		/// <summary>
+		/// ãƒ’ãƒ¼ãƒ—ã®å–å¾—
+		/// </summary>
+		/// <returns>ãƒ’ãƒ¼ãƒ—ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 		[[nodiscard]] ID3D12DescriptorHeap* GetHeap() const noexcept;
 
-		//‹ó‚«‚ª‚ ‚éƒq[ƒv”Ô†‚ğæ“¾
-		//ƒq[ƒv”Ô†
+		/// <summary>
+		/// ç©ºããŒã‚ã‚‹ãƒ’ãƒ¼ãƒ—ç•ªå·ã‚’å–å¾—
+		/// </summary>
+		/// <returns>ãƒ’ãƒ¼ãƒ—ã®ç•ªå·</returns>
 		[[nodiscard]] std::optional<UINT> GetNum() noexcept;
 
-		//ƒq[ƒv‚ğ‰ğ•ú
-		//‰ğ•ú‚µ‚½‚¢”Ô†
+		/// <summary>
+		/// ãƒ’ãƒ¼ãƒ—ã®è§£æ”¾
+		/// </summary>
+		/// <param name="num">è§£æ”¾ã—ãŸã„ãƒ’ãƒ¼ãƒ—ã®ç•ªå·</param>
 		void Release(UINT num) noexcept;
 	};
 
-	std::unordered_map<UINT, std::unique_ptr<Heap>> map{};	//ƒq[ƒvƒ}ƒbƒv
+	std::unordered_map<UINT, std::unique_ptr<Heap>> map{};	//ãƒ’ãƒ¼ãƒ—ãƒãƒƒãƒ—
 
-	//ƒq[ƒvì¬
-	//ƒfƒoƒCƒX‚Ìƒ|ƒCƒ“ƒ^[@ƒq[ƒv‘®«@ƒq[ƒv”@ƒVƒF[ƒ_[‚©‚ç‚ÌQÆ‚ğ‰Â”\‚É‚·‚é‚©
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ä½œæˆ
+	/// </summary>
+	/// <param name="device">ãƒ‡ãƒã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+	/// <param name="type">ãƒ’ãƒ¼ãƒ—å±æ€§</param>
+	/// <param name="num">ä½œæˆã™ã‚‹ãƒ’ãƒ¼ãƒ—æ•°</param>
+	/// <param name="shaderVisible">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‹ã‚‰ã®å‚ç…§ã‚’å¯èƒ½ã«ã™ã‚‹ã‹</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Set(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_TYPE type, const UINT num, const bool shaderVisible) noexcept;
 
 public:
 
-	//ƒCƒ“ƒXƒ^ƒ“ƒXæ“¾
-	//ƒCƒ“ƒXƒ^ƒ“ƒXQÆ
+	/// <summary>
+	/// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹å–å¾—
+	/// </summary>
+	/// <returns>ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹å‚ç…§ </returns>
 	static HeapManager& Ins() noexcept {
 		static HeapManager instance;
 		return instance;
 	}
 
-	//•K—v‚Èƒq[ƒvì¬
-	//DXGIƒfƒoƒCƒXQÆ
-	//‘S‚Äì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice) noexcept;
 
-	//ƒq[ƒv‚Ìæ“¾
-	//æ“¾‚µ‚½‚¢ƒq[ƒv‚Ì‘®«
-	//ƒq[ƒv‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ã®å–å¾—
+	/// </summary>
+	/// <param name="type">å–å¾—ã—ãŸã„ãƒ’ãƒ¼ãƒ—ã®å±æ€§</param>
+	/// <returns>ãƒ’ãƒ¼ãƒ—ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12DescriptorHeap* GetHeap(const D3D12_DESCRIPTOR_HEAP_TYPE type) const noexcept;
 
-	//ƒq[ƒv”Ô†æ“¾
-	//æ“¾‚µ‚½‚¢ƒq[ƒv‚Ì‘®«
-	//ƒq[ƒv‚Ì”Ô†
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ã®ç©ºã„ã¦ã„ã‚‹ç•ªå·å–å¾—
+	/// </summary>
+	/// <param name="type">å–å¾—ã—ãŸã„ãƒ’ãƒ¼ãƒ—ã®å±æ€§</param>
+	/// <returns>ãƒ’ãƒ¼ãƒ—ã®ç•ªå·</returns>
 	[[nodiscard]] std::optional<UINT> GetNum(const D3D12_DESCRIPTOR_HEAP_TYPE type) const noexcept;
 
-	//ƒq[ƒv‚ğ‰ğ•ú
-	//‰ğ•ú‚µ‚½‚¢ƒq[ƒv‘®«@‰ğ•ú‚µ‚½‚¢”Ô†
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ã‚’è§£æ”¾
+	/// </summary>
+	/// <param name="type">ãƒ’ãƒ¼ãƒ—ã®å±æ€§</param>
+	/// <param name="num">è§£æ”¾ã—ãŸã„ç•ªå·</param>
 	void Release(const D3D12_DESCRIPTOR_HEAP_TYPE type, UINT num) const noexcept;
 };

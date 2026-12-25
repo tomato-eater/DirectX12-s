@@ -1,44 +1,50 @@
-#include "Fence.h"
+ï»¿#include "Fence.h"
 
 #include <cassert>
 
-//ƒtƒFƒ“ƒXì¬
-//DXGIƒfƒoƒCƒXQÆ
-//—¼Òì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ•ã‚§ãƒ³ã‚¹_ã‚¤ãƒ™ãƒ³ãƒˆä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>å…¨ã¦ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Fence::Create(const DXGIDevice& dxgiDevice) noexcept {
-	//ƒtƒFƒ“ƒXì¬
+	//ãƒ•ã‚§ãƒ³ã‚¹ä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence)))) {
-		assert(false && "ƒtƒFƒ“ƒXì¬_¸”s");
+		assert(false && "ãƒ•ã‚§ãƒ³ã‚¹ä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒCƒxƒ“ƒgì¬
+	//ã‚¤ãƒ™ãƒ³ãƒˆä½œæˆ
 	event = CreateEvent(nullptr, false, false, L"WAIT_GPU");
 	if (!event) {
-		assert(false && "ƒCƒxƒ“ƒgì¬_¸”s");
+		assert(false && "ã‚¤ãƒ™ãƒ³ãƒˆä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//ƒtƒFƒ“ƒX‚ÌŠm”F
-//ƒtƒFƒ“ƒX’l
+/// <summary>
+/// ãƒ•ã‚§ãƒ³ã‚¹ã®ç¢ºèª
+/// </summary>
+/// <param name="value">ãƒ•ã‚§ãƒ³ã‚¹ã®å€¤</param>
 void Fence::Check(const uint64_t value) const noexcept {
 	if (!fence) {
-		assert(false && "ƒtƒFƒ“ƒX_–¢ì¬");
+		assert(false && "ãƒ•ã‚§ãƒ³ã‚¹_æœªä½œæˆ");
 		return;
 	}
-	//ƒtƒFƒ“ƒX’l‚ªİ’è‚³‚ê‚½’lˆÈã‚©
+	//ãƒ•ã‚§ãƒ³ã‚¹å€¤ãŒè¨­å®šã•ã‚ŒãŸå€¤ä»¥ä¸Šã‹
 	if (fence->GetCompletedValue() < value) {
 		fence->SetEventOnCompletion(value, event);
 		WaitForSingleObject(event, INFINITE);
 	}
 }
 
-//ƒtƒFƒ“ƒX‚Ìæ“¾
-//ƒtƒFƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ãƒ•ã‚§ãƒ³ã‚¹ã®å–å¾—
+/// </summary>
+/// <returns>ãƒ•ã‚§ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12Fence* Fence::GetFence() const noexcept {
 	if (!fence) {
-		assert(false && "ƒtƒFƒ“ƒX”z•z_¸”s");
+		assert(false && "ãƒ•ã‚§ãƒ³ã‚¹é…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return fence.Get();

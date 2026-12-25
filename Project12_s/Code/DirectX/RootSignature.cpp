@@ -1,12 +1,15 @@
-#include "RootSignature.h"
+ï»¿#include "RootSignature.h"
 
 #include <cassert>
 
-//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ì¬
-//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è@DXGIƒfƒoƒCƒXQÆ
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="rDesc">ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool RootSignature::Create(const D3D12_ROOT_SIGNATURE_DESC& rDesc, const DXGIDevice& dxgiDevice) noexcept {
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚ÌƒVƒŠƒAƒ‰ƒCƒY
+	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®ã‚·ãƒªã‚¢ãƒ©ã‚¤ã‚º
 	Microsoft::WRL::ComPtr<ID3D10Blob> rootBlob{};
 	Microsoft::WRL::ComPtr<ID3D10Blob> error{};
 	if (FAILED(D3D12SerializeRootSignature(&rDesc, D3D_ROOT_SIGNATURE_VERSION_1_0, &rootBlob, &error))) {
@@ -15,22 +18,24 @@
 			OutputDebugStringA(msg);
 			OutputDebugStringA("\n");
 		}
-		assert(false && "ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚ÌƒVƒŠƒAƒ‰ƒCƒY_¸”s");
+		assert(false && "ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®ã‚·ãƒªã‚¢ãƒ©ã‚¤ã‚º_å¤±æ•—");
 		return false;
 	}
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìì¬
+	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®ä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateRootSignature(0, rootBlob->GetBufferPointer(), rootBlob->GetBufferSize(), IID_PPV_ARGS(&rootSignature)))) {
-		assert(false && "ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ì¬_¸”s");
+		assert(false && "ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìæ“¾
-//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®å–å¾—
+/// </summary>
+/// <returns>ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12RootSignature* RootSignature::Get() const noexcept {
 	if (!rootSignature) {
-		assert(false && "ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[”z•z_¸”s");
+		assert(false && "ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼é…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return rootSignature.Get();

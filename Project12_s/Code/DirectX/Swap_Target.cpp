@@ -1,39 +1,50 @@
-#include "Swap_Target.h"
+ï»¿#include "Swap_Target.h"
 
 #include <cassert>
 
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ÆƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ì¬
-//ƒEƒBƒ“ƒhƒEQÆ@DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒOƒ‹[ƒvQÆ@ƒq[ƒvQÆ
-//—¼Òì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã¨ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ä½œæˆ
+/// </summary>
+/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å‚ç…§</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="command">ã‚³ãƒãƒ³ãƒ‰ã‚°ãƒ«ãƒ¼ãƒ—å‚ç…§</param>
+/// <returns>ä¸¡æ–¹ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Swap_Target::Create(const Window& window, const DXGIDevice& dxgiDevice, const Comm_Fence& command) noexcept {
-    //ƒXƒƒbƒvƒ`ƒFƒCƒ“ì¬
+    //ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ä½œæˆ
     if (!swapChain.Create(window, command.GetBuffCount(), dxgiDevice, command.Queue())) {
-        assert(false && "ƒXƒƒbƒvƒ`ƒFƒCƒ“ì¬_¸”s");
+        assert(false && "ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ì¬
+    //ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ä½œæˆ
     if (!renderTarget.CreateBack(dxgiDevice, swapChain)) {
-        assert(false && "ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ì¬_¸”s");
+        assert(false && "ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ä½œæˆ_å¤±æ•—");
         return false;
     }
     return true;
 }
 
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìæ“¾
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“ƒCƒ“ƒXƒ^ƒ“ƒX
+/// <summary>
+/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®å–å¾—
+/// </summary>
+/// <returns>ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 [[nodiscard]] SwapChain Swap_Target::GetSwap() const noexcept {
     return swapChain;
 }
 
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ìæ“¾
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒXƒ^ƒ“ƒX
+/// <summary>
+/// ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®å–å¾—
+/// </summary>
+/// <returns>ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 [[nodiscard]] RenderTarget Swap_Target::GetTarget() const noexcept {
     return renderTarget;
 }
 
-//CPU—pƒnƒ“ƒhƒ‹‚ğæ“¾(RTV)
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX@DXGIƒfƒoƒCƒXQÆ@ƒq[ƒvQÆ
-//CPU—pƒnƒ“ƒhƒ‹(RTV)
+/// <summary>
+/// CPUç”¨ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—(RTV)
+/// </summary>
+/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>CPUç”¨ãƒãƒ³ãƒ‰ãƒ«(RTV)</returns>
 [[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE Swap_Target::GetHandleCPU(const UINT index, const DXGIDevice& dxgiDevice) const noexcept {
     return renderTarget.GetHandleCPU(index, dxgiDevice);
 }

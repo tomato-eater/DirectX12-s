@@ -1,4 +1,4 @@
-#include "Polygon2D.h"
+ï»¿#include "Polygon2D.h"
 
 #include "../Layout.h"
 
@@ -7,7 +7,7 @@
 #pragma comment(lib, "DirectXTex.lib")
 
 /*
-’¸“_ƒoƒbƒtƒ@[@’x‚¢•û
+é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ã€€é…ã„æ–¹
     Model2D::Vertex vertices[]{
         {{-0.4f, -0.7f,  0.0}, {0.0f, 1.0f}},
         {{-0.4f,  0.7f,  0.0}, {0.0f, 0.0f}},
@@ -15,14 +15,14 @@
         {{ 0.4f,  0.7f,  0.0}, {1.0f, 0.0f}},
     };
     const auto vertexSize = static_cast<UINT64>(sizeof(vertices));
-    //ƒq[ƒv‚Ìİ’è
+    //ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
     D3D12_HEAP_PROPERTIES hProp{};
     hProp.Type = D3D12_HEAP_TYPE_GPU_UPLOAD;
     hProp.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_UNKNOWN;
     hProp.MemoryPoolPreference = D3D12_MEMORY_POOL_UNKNOWN;
     hProp.CreationNodeMask = 0;
     hProp.VisibleNodeMask = 0;
-    //ƒŠƒ\[ƒX‚Ìİ’è
+    //ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
     D3D12_RESOURCE_DESC rDesc{};
     rDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
     rDesc.Width = vertexSize;
@@ -33,15 +33,15 @@
     rDesc.SampleDesc = { 1, 0 };
     rDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
     rDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
-    //’¸“_ƒoƒbƒtƒ@[ì¬
+    //é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&vertexBuffer)))) {
-        assert(false && "’¸“_ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒ}ƒbƒv
+    //ãƒãƒƒãƒ—
     void* pMapData{};
     if (FAILED(vertexBuffer->Map(0, nullptr, reinterpret_cast<void**>(&pMapData)))) {
-        assert(false && "ƒ}ƒbƒv_¸”s");
+        assert(false && "ãƒãƒƒãƒ—_å¤±æ•—");
         return false;
     }
     std::memcpy(pMapData, &vertices, vertexSize);
@@ -51,20 +51,20 @@
     vertexBufferView.SizeInBytes = static_cast<UINT>(vertexSize);
     vertexBufferView.StrideInBytes = sizeof(vertices[0]);
 
-w”ƒoƒbƒtƒ@[@’x‚¢•û
+æŒ‡æ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ã€€é…ã„æ–¹
     unsigned short indices[] = {
       0, 1, 2, 2, 1, 3
     };
     indexCount = _countof(indices);
     const auto indexSize = static_cast<UINT64>(sizeof(indices));
-    //ƒq[ƒv‚Ìİ’è
+    //ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
     D3D12_HEAP_PROPERTIES hProp{};
     hProp.Type = D3D12_HEAP_TYPE_GPU_UPLOAD;
     hProp.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_UNKNOWN;
     hProp.MemoryPoolPreference = D3D12_MEMORY_POOL_UNKNOWN;
     hProp.CreationNodeMask = 0;
     hProp.VisibleNodeMask = 0;
-    //ƒŠƒ\[ƒX‚Ìİ’è
+    //ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
     D3D12_RESOURCE_DESC rDesc{};
     rDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
     rDesc.Width = indexSize;
@@ -75,15 +75,15 @@
     rDesc.SampleDesc = { 1, 0 };
     rDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
     rDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
-    //’¸“_ƒoƒbƒtƒ@[ì¬
+    //é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_COMMON, nullptr, IID_PPV_ARGS(&indexBuffer)))) {
-        assert(false && "’¸“_ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒ}ƒbƒv
+    //ãƒãƒƒãƒ—
     void* pMapData{};
     if (FAILED(indexBuffer->Map(0, nullptr, reinterpret_cast<void**>(&pMapData)))) {
-        assert(false && "ƒ}ƒbƒv_¸”s");
+        assert(false && "ãƒãƒƒãƒ—_å¤±æ•—");
         return false;
     }
     std::memcpy(pMapData, &indices, indexSize);
@@ -93,23 +93,23 @@
     indexBufferView.Format = DXGI_FORMAT_R16_UINT;
     indexBufferView.SizeInBytes = static_cast<UINT>(indexSize);
 
-ƒeƒNƒXƒ`ƒƒ\@’x‚¢•û
-    DirectX::TexMetadata metadata{};		//ƒeƒNƒXƒ`ƒƒ[ƒf[ƒ^
-    DirectX::ScratchImage scratchImage{};	//‰æ‘œƒf[ƒ^ŠÇ—
-    //‰æ‘œ“Ç‚İ‚İ
-    if (FAILED(DirectX::LoadFromWICFile(L"ƒeƒNƒXƒ`ƒƒ‚ÌˆÊ’u", DirectX::WIC_FLAGS_NONE, &metadata, scratchImage))) {
-        assert(false && "ƒeƒNƒXƒ`ƒƒ[“Ç‚İ‚İ_¸”s");
+ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ã€€é…ã„æ–¹
+    DirectX::TexMetadata metadata{};		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒ‡ãƒ¼ã‚¿
+    DirectX::ScratchImage scratchImage{};	//ç”»åƒãƒ‡ãƒ¼ã‚¿ç®¡ç†
+    //ç”»åƒèª­ã¿è¾¼ã¿
+    if (FAILED(DirectX::LoadFromWICFile(L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ä½ç½®", DirectX::WIC_FLAGS_NONE, &metadata, scratchImage))) {
+        assert(false && "ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼èª­ã¿è¾¼ã¿_å¤±æ•—");
         return false;
     }
     const auto image = scratchImage.GetImage(0, 0, 0);
-    //ƒq[ƒv‚Ìİ’è
+    //ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
     D3D12_HEAP_PROPERTIES hProp{};
     hProp.Type = D3D12_HEAP_TYPE_CUSTOM;
     hProp.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_WRITE_BACK;
     hProp.MemoryPoolPreference = D3D12_MEMORY_POOL_L0;
     hProp.CreationNodeMask = 0;
     hProp.VisibleNodeMask = 0;
-    //ƒŠƒ\[ƒX‚Ìİ’è
+    //ãƒªã‚½ãƒ¼ã‚¹ã®è¨­å®š
     D3D12_RESOURCE_DESC rDesc{};
     rDesc.Dimension = static_cast<D3D12_RESOURCE_DIMENSION>(metadata.dimension);
     rDesc.Width = metadata.width;
@@ -120,13 +120,13 @@
     rDesc.SampleDesc = { 1, 0 };
     rDesc.Layout = D3D12_TEXTURE_LAYOUT_UNKNOWN;
     rDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
-    //ƒeƒNƒXƒ`ƒƒ[ƒoƒbƒtƒ@[ì¬
+    //ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, nullptr, IID_PPV_ARGS(&textureBuffer)))) {
-        assert(false && "’¸“_ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
     if (FAILED(textureBuffer->WriteToSubresource(0, nullptr, image->pixels, image->rowPitch, image->slicePitch))) {
-        assert(false && "ƒeƒNƒXƒ`ƒƒ\“]‘—_¸”s");
+        assert(false && "ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•è»¢é€_å¤±æ•—");
         return false;
     }
 
@@ -139,7 +139,7 @@
     auto handle = HeapManager::Ins().GetHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV)->GetCPUDescriptorHandleForHeapStart();
     const auto heapNumOp = HeapManager::Ins().GetNum(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
     if (!heapNumOp.has_value()) {
-        assert(false && "ƒq[ƒv”Ô†æ“¾_¸”s");
+        assert(false && "ãƒ’ãƒ¼ãƒ—ç•ªå·å–å¾—_å¤±æ•—");
         return false;
     }
     heapNum.emplace_back(heapNumOp.value());
@@ -149,17 +149,21 @@
 */
 
 
-//’¸“__w”_ƒoƒbƒtƒ@[ì¬
-//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒg_ƒtƒFƒ“ƒXQÆ
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// é ‚ç‚¹_æŒ‡æ•°_ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆ_ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+/// <param name="path">ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒ‘ã‚¹</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Polygon2D::Create(const DXGIDevice& dxgiDevice, Comm_Fence& comm_fence, const wchar_t* path) noexcept {
-    //ƒRƒ}ƒ“ƒhƒŠƒXƒgƒŠƒZƒbƒg
+    //ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆãƒªã‚»ãƒƒãƒˆ
     comm_fence.Reset(0);
 
     buffer.resize(2);
     renMesh.emplace_back();
 
-//’¸“_ƒoƒbƒtƒ@[ì¬
+//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     Structure:: Model2D::Vertex vertices[]{
        {{-1.0f, -1.0f,  0.0}, {0.0f, 1.0f}},
        {{-1.0f,  1.0f,  0.0}, {0.0f, 0.0f}},
@@ -170,12 +174,12 @@
 
     Microsoft::WRL::ComPtr<ID3D12Resource> upVertexBuffer{};
     if (!CreateBuffer(dxgiDevice, comm_fence, vertices, vertexSize, buffer.at(0), upVertexBuffer)) {
-        assert(false && "’¸“_ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
     }
-    //ƒoƒbƒtƒ@[ƒrƒ…[
+    //ãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒ“ãƒ¥ãƒ¼
     renMesh.at(0).vertexBufferView = { .BufferLocation = buffer.at(0)->GetGPUVirtualAddress(), .SizeInBytes = static_cast<UINT>(vertexSize), .StrideInBytes = sizeof(vertices[0]) };
 
-//w”ƒoƒbƒtƒ@[ì¬
+//æŒ‡æ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
     unsigned short indices[] = {
       0, 1, 2, 2, 1, 3
     };
@@ -184,36 +188,39 @@
 
     Microsoft::WRL::ComPtr<ID3D12Resource> upIndexBuffer{};
     if (!CreateBuffer(dxgiDevice, comm_fence, indices, indexSize, buffer.at(1), upIndexBuffer)) {
-        assert(false && "w”ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "æŒ‡æ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒoƒbƒtƒ@[ƒrƒ…[
+    //ãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒ“ãƒ¥ãƒ¼
     renMesh.at(0).indexBufferView = { .BufferLocation = buffer.at(1)->GetGPUVirtualAddress(), .SizeInBytes = static_cast<UINT>(indexSize), .Format = DXGI_FORMAT_R16_UINT };
 
-//ƒeƒNƒXƒ`ƒƒ\ƒoƒbƒtƒ@[ì¬
-    DirectX::TexMetadata metadata{};        //ƒƒ^ƒf[ƒ^
-    DirectX::ScratchImage scratchImage{};	//‰æ‘œƒf[ƒ^ŠÇ—
+//ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+    DirectX::TexMetadata metadata{};        //ãƒ¡ã‚¿ãƒ‡ãƒ¼ã‚¿
+    DirectX::ScratchImage scratchImage{};	//ç”»åƒãƒ‡ãƒ¼ã‚¿ç®¡ç†
 
     if (FAILED(DirectX::LoadFromWICFile(path, DirectX::WIC_FLAGS_NONE, &metadata, scratchImage))) {
-        assert(false && "ƒeƒNƒXƒ`ƒƒ[“Ç‚İ‚İ_¸”s");
+        assert(false && "ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼èª­ã¿è¾¼ã¿_å¤±æ•—");
         return false;
     }
 
     Microsoft::WRL::ComPtr<ID3D12Resource> upTexBuffer{};
     if (!CreateTexture(dxgiDevice, comm_fence, metadata, *scratchImage.GetImage(0, 0, 0), textureBuffer.emplace_back(), upTexBuffer, renMesh.at(0).heapNum)) {
-        assert(false && "ƒeƒNƒXƒ`ƒƒ\ƒoƒbƒtƒ@[ì¬_¸”s");
+        assert(false && "ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
         return false;
     }
 
-    //“]‘—‚Æ‘Ò‹@
+    //è»¢é€ã¨å¾…æ©Ÿ
     comm_fence.Execute();
     comm_fence.WaitFence();
   
     return true;
 }
 
-//ƒIƒuƒWƒFƒNƒg•`‰æ
-//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒŠƒXƒgQÆ
+/// <summary>
+/// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæç”»
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 void Polygon2D::Draw(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept {
 
 
@@ -225,7 +232,7 @@ void Polygon2D::Draw(const DXGIDevice& dxgiDevice, const CommandList& list) noex
 
     list.Get()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    //ƒeƒNƒXƒ`ƒƒ\‚Æ‚Ì•R‚Ã‚¯
+    //ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ã¨ã®ç´ã¥ã‘
     handle.ptr += static_cast<UINT64>(renMesh.at(0).heapNum.value()) * handleSize;
     list.Get()->SetGraphicsRootDescriptorTable(2, handle);
 

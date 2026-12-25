@@ -1,30 +1,34 @@
-#include "CommandQueue.h"
+ï»¿#include "CommandQueue.h"
 
 #include <cassert>
 
-//ƒLƒ…[ì¬
-//DXGIƒfƒoƒCƒX‚ÌQÆ
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹ã®å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool CommandQueue::Create(const DXGIDevice& dxgiDevice) noexcept {
-	//ƒLƒ…[‚Ìİ’è
+	//ã‚­ãƒ¥ãƒ¼ã®è¨­å®š
 	D3D12_COMMAND_QUEUE_DESC desc{};
 	desc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
 	desc.Priority = D3D12_COMMAND_QUEUE_PRIORITY_NORMAL;
 	desc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
 	desc.NodeMask = 0;
-	//ƒLƒ…[ì¬
+	//ã‚­ãƒ¥ãƒ¼ä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateCommandQueue(&desc, IID_PPV_ARGS(&commandQueue)))) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒLƒ…[ì¬_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//ƒLƒ…[‚Ìæ“¾
-//ƒLƒ…[‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®å–å¾—
+/// </summary>
+/// <returns>ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12CommandQueue* CommandQueue::Get() const noexcept {
 	if (!commandQueue) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒLƒ…[”z•z_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼é…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return commandQueue.Get();

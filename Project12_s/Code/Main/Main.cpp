@@ -1,121 +1,122 @@
-#include "Main.h"
+ï»¿#include "Main.h"
 
 #include "../DirectX/Heap.h"
 
 #include <cassert>
 
-
-//‰Šú‰»
-[[nodiscard]] bool Main::Initialize(const HINSTANCE hInstance) noexcept {
-	//ƒEƒBƒ“ƒhƒE¶¬
-	if (!window.Create(hInstance, L"DirectX-S", { 1200, 900 })) {
-		assert(false && "ƒEƒBƒ“ƒhƒE¶¬_¸”s");
+/// <summary>
+/// åˆæœŸåŒ–
+/// </summary>
+/// <param name="hInstance">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</param>
+/// <returns>åˆæœŸåŒ–æˆåŠŸ ? true : false</returns>
+[[nodiscard]] bool Main::Initialize(const HINSTANCE hInstance) {
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç”Ÿæˆ
+	if (!window.Create(hInstance, L"WASD:ç§»å‹•ã€€E:æ‹¡å¤§ Q:ç¸®å° ãƒã‚¦ã‚¹ç§»å‹•:è¦–ç‚¹ç§»å‹•", { 1200, 900 })) {
+		assert(false && "ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç”Ÿæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒfƒoƒCƒX¶¬
+	//ãƒ‡ãƒã‚¤ã‚¹ç”Ÿæˆ
 	if (!dxgiDevice.Create()) {
-		assert(false && "ƒfƒoƒCƒX¶¬_¸”s");
+		assert(false && "ãƒ‡ãƒã‚¤ã‚¹ç”Ÿæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒRƒ}ƒ“ƒh_ƒLƒ…[_ƒAƒƒP[ƒ^[ ƒŠƒXƒg_ƒCƒxƒ“ƒg¶¬
+	//ã‚³ãƒãƒ³ãƒ‰_ã‚­ãƒ¥ãƒ¼_ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ ãƒªã‚¹ãƒˆ_ã‚¤ãƒ™ãƒ³ãƒˆç”Ÿæˆ
 	if (!comm_fence.Create(dxgiDevice, D3D12_COMMAND_LIST_TYPE_DIRECT)) {
-		assert(false && "ƒRƒ}ƒ“ƒh_ƒLƒ…[_ƒAƒƒP[ƒ^[_ƒŠƒXƒg¶¬_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰_ã‚­ãƒ¥ãƒ¼_ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼_ãƒªã‚¹ãƒˆç”Ÿæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒq[ƒvì¬
+	//ãƒ’ãƒ¼ãƒ—ä½œæˆ
 	if (!HeapManager::Ins().Create(dxgiDevice)) {
-		assert(false && "ƒq[ƒvì¬_¸”s");
+		assert(false && "ãƒ’ãƒ¼ãƒ—ä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“_ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ì¬
+	//ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³_ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ä½œæˆ
 	if (!swap_target.Create(window, dxgiDevice, comm_fence)) {
-		assert(false && "ƒXƒƒbƒvƒ`ƒFƒCƒ“_ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ì¬_¸”s");
+		assert(false && "ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³_ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//PolyShader.hlsl
-	//BasicShader.hlsl
-	//BasicShader2.hlsl
-	if (!shader.Create(L"Code/Shader/HLSL/BasicShader2.hlsl")) {
-		assert(false && "ƒVƒF[ƒ_[æ“¾_¸”s");
+
+	if (!shader.Create(L"Code/Shader/HLSL/BasicShader.hlsl")) {
+		assert(false && "ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼å–å¾—_å¤±æ•—");
 		return false;
 	}
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ì¬
+	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ä½œæˆ
 	if (!rootSig.Create(Model3D(), dxgiDevice)) {
-		assert(false && "ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ì¬_¸”s");
+		assert(false && "ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬
+	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ
 	if (!pipeLine.Create(shader, Structure::Model3D_glb::Layout(), dxgiDevice, rootSig, 2, true)) {
-		assert(false && "ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬_¸”s");
+		assert(false && "ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//[“xƒoƒbƒtƒ@[ì¬
+	//æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
 	if (!depthBuffer.Create(window, dxgiDevice)) {
-		assert(false && "[“xƒoƒbƒtƒ@[ì¬_¸”s");
+		assert(false && "æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 
-
+	//ã‚«ãƒ¡ãƒ©ä½œæˆ
 	if (!camera.Create(dxgiDevice)) {
-		assert(false && "ƒJƒƒ‰ì¬_¸”s");
+		assert(false && "ã‚«ãƒ¡ãƒ©ä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	camera.Set(20, window);
+	camera.Set(25, window);
 
+	//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç®±ä½œæˆ
 	if (!object.Create(dxgiDevice)) {
-		assert(false && "ƒIƒuƒWƒFƒNƒgì¬_¸”s");
+		assert(false && "ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	object.Set({ 0, 0, 0 }, { 0, 0, 0 }, { 0.1f, 0.1f, 0.1f });
+	object.Set({ 0, 0, 0 }, { 0, 0, 0 }, { -0.1, 0.1f, 0.1f });
 
-	
-
-	//sssssssssss	Chocobo001_11k
-	if (!glbModel.Create(L"Assets/Model/sssssssssss.glb", dxgiDevice, comm_fence)) {
-		assert(false && "glbƒ‚ƒfƒ‹“Ç‚İ‚İ_¸”s");
+	//ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿
+	if (!glbModel.Create(L"Assets/Model/Chocobo001_11k.glb", dxgiDevice, comm_fence)) {
+		assert(false && "glbãƒ¢ãƒ‡ãƒ«èª­ã¿è¾¼ã¿_å¤±æ•—");
 		return false;
 	}
 	
 	return true;
 }
 
-
-//ƒ‹[ƒvˆ—
+/// <summary>
+/// ãƒ«ãƒ¼ãƒ—å‡¦ç†
+/// </summary>
 void Main::Loop() noexcept {
 	MSG msg{};
 	while (window.messageLoop()) {
 
-		//ƒoƒbƒNƒoƒbƒtƒ@ƒCƒ“ƒfƒbƒNƒXæ“¾
+		//ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹å–å¾—
 		const auto backBuffIdx = swap_target.GetSwap().Get()->GetCurrentBackBufferIndex();
-		//ƒAƒƒP[ƒ^[_ƒŠƒXƒg‚ğƒŠƒZƒbƒg
+		//ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼_ãƒªã‚¹ãƒˆã‚’ãƒªã‚»ãƒƒãƒˆ
 		comm_fence.Reset(backBuffIdx);
 
-		//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ì•ÏX@•\¦—p‚©‚ç•`‰æ—p
+		//ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®å¤‰æ›´ã€€è¡¨ç¤ºç”¨ã‹ã‚‰æç”»ç”¨
 		comm_fence.List().ResourceBarrier(swap_target.GetTarget().Get(backBuffIdx), D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
 
-		//ƒnƒ“ƒhƒ‹‚Ìİ’è
+		//ãƒãƒ³ãƒ‰ãƒ«ã®è¨­å®š
 		D3D12_CPU_DESCRIPTOR_HANDLE cpuHandles[] = { swap_target.GetHandleCPU(backBuffIdx, dxgiDevice) };
 		auto depthHandle = depthBuffer.GetHandle();
 		comm_fence.List().Get()->OMSetRenderTargets(1, cpuHandles, false, &depthHandle);
-		//ƒoƒbƒNƒoƒbƒtƒ@ƒNƒŠƒA
+		//ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‚¯ãƒªã‚¢
 		float clearColor[] = { 0.0f, 0.0f, 0.5f, 1.0f };
 		comm_fence.List().Get()->ClearRenderTargetView(cpuHandles[0], clearColor, 0, nullptr);
 		comm_fence.List().Get()->ClearDepthStencilView(depthHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 
-		//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[İ’è
+		//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼è¨­å®š
 		comm_fence.List().Get()->SetGraphicsRootSignature(rootSig.Get());
-		//ƒpƒCƒvƒ‰ƒCƒ“İ’è
+		//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³è¨­å®š
 		comm_fence.List().Get()->SetPipelineState(pipeLine.Get());
 
-		// ƒrƒ…[ƒ|[ƒg‚ÆƒVƒU[‹éŒ`‚Ìİ’è
+		// ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã¨ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
 		comm_fence.ViewportRect(window.GetSize());
 
-		//ƒq[ƒv‚Ìİ’è
+		//ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
 		ID3D12DescriptorHeap* ppHeaps[] = { HeapManager::Ins().GetHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV) };
 		comm_fence.List().Get()->SetDescriptorHeaps(_countof(ppHeaps), ppHeaps);
 
 		
-		//À•W“™•ÏX
+		//åº§æ¨™ç­‰å¤‰æ›´
 		camera.Update(object.GetPos());
 		object.Update();
 
@@ -124,12 +125,10 @@ void Main::Loop() noexcept {
 		object.Map(dxgiDevice, comm_fence.List());
 		
 		glbModel.Draw(dxgiDevice, comm_fence.List());
-		//poly.Draw(dxgiDevice, comm_fence.List());
 
-
-		//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ì•ÏX	•`‰æ—p‚©‚ç•\¦—p
+		//ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®å¤‰æ›´	æç”»ç”¨ã‹ã‚‰è¡¨ç¤ºç”¨
 		comm_fence.List().ResourceBarrier(swap_target.GetTarget().Get(backBuffIdx), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
-		//ƒoƒbƒtƒ@[XV
+		//ãƒãƒƒãƒ•ã‚¡ãƒ¼æ›´æ–°
 		comm_fence.Execute();
 		comm_fence.Present(swap_target.GetSwap(), backBuffIdx);
 
@@ -139,7 +138,7 @@ void Main::Loop() noexcept {
 }
 
 
-//ƒGƒ“ƒgƒŠ[
+//ã‚¨ãƒ³ãƒˆãƒªãƒ¼
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLine, int nCmdShow) {
 
 	Main op{};
@@ -148,7 +147,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 		op.Loop();
 	}
 	else {
-		assert(false && "‰Šú‰»_¸”s");
+		assert(false && "åˆæœŸåŒ–_å¤±æ•—");
 	}
 
 	return 0;

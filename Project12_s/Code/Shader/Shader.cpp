@@ -1,38 +1,45 @@
-#include "Shader.h"
+ï»¿#include "Shader.h"
 
 #include <cassert>
 
 #pragma comment(lib, "d3dcompiler.lib")
 
-//ƒVƒF[ƒ_[ƒIƒuƒWƒFƒNƒgì¬
-//ƒVƒF[ƒ_[ƒpƒX
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆä½œæˆ
+/// </summary>
+/// <param name="path">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒ‘ã‚¹</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Shader::Create(const wchar_t* path) noexcept {
     Microsoft::WRL::ComPtr<ID3DBlob> error{};
     //vertex
     if (FAILED(D3DCompileFromFile(path, nullptr, nullptr, "vs", "vs_5_0", D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION, 0, &vs, &error))) {
+       
         char* p = static_cast<char*>(error->GetBufferPointer());
-        assert(false && "ƒVƒF[ƒ_[ƒRƒ“ƒpƒCƒ‹_¸”s");
+        assert(false && "ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«_å¤±æ•—");
         return false;
     }
     //pixel
     if (FAILED(D3DCompileFromFile(path, nullptr, nullptr, "ps", "ps_5_0", D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION, 0, &ps, &error))) {
         char* p = static_cast<char*>(error->GetBufferPointer());
-        assert(false && "ƒVƒF[ƒ_[ƒRƒ“ƒpƒCƒ‹_¸”s");
+        assert(false && "ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«_å¤±æ•—");
         return false;
     }
 
     return true;
 }
 
-//ƒVƒF[ƒ_[ƒIƒuƒWƒFƒNƒg‚Ìæ“¾
-//ƒVƒF[ƒ_[ƒIƒuƒWƒFƒNƒg‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å–å¾—
+/// </summary>
+/// <returns>ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3DBlob* Shader::GetVS() const noexcept {
     return vs.Get();
 }
 
-//ƒVƒF[ƒ_[ƒIƒuƒWƒFƒNƒg‚Ìæ“¾
-//ƒVƒF[ƒ_[ƒIƒuƒWƒFƒNƒg‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å–å¾—
+/// </summary>
+/// <returns>ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3DBlob* Shader::GetPS() const noexcept {
     return ps.Get();
 }

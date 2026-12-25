@@ -1,32 +1,43 @@
-#include "CommandList.h"
+ï»¿#include "CommandList.h"
 
 #include <cassert>
 
-//ƒŠƒXƒgì¬
-//DXGIƒfƒoƒCƒXQÆ@İ’è‚µ‚½‚¢‘®«
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="allocator">ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼å‚ç…§</param>
+/// <param name="type">è¨­å®šã—ãŸã„å±æ€§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool CommandList::Create(const DXGIDevice& dxgiDevice, const CommandAllocator& allocator, const D3D12_COMMAND_LIST_TYPE type) noexcept {
-	//ƒRƒ}ƒ“ƒhƒŠƒXƒgì¬
+	//ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateCommandList(0, type, allocator.Get(), nullptr, IID_PPV_ARGS(&commandList)))) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒŠƒXƒgì¬_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//‰Šúó‘Ô‚ÅƒNƒ[ƒY
+	//åˆæœŸçŠ¶æ…‹ã§ã‚¯ãƒ­ãƒ¼ã‚º
 	commandList->Close();
 	return true;
 }
 
-//ƒŠƒXƒg‚Ìæ“¾
-//ƒŠƒXƒg‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®å–å¾—
+/// </summary>
+/// <returns>ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12GraphicsCommandList* CommandList::Get() const noexcept {
 	if (!commandList) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒŠƒXƒg”z•z_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆé…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return commandList.Get();
 }
 
-//ƒŠƒ\[ƒXƒoƒŠƒA•ÏX
+/// <summary>
+/// ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢å¤‰æ›´
+/// </summary>
+/// <param name="resource">ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+/// <param name="before">å¤‰æ›´å‰ã®è¨­å®š</param>
+/// <param name="after">å¤‰æ›´å¾Œã®è¨­å®š</param>
 void CommandList::ResourceBarrier(const Microsoft::WRL::ComPtr<ID3D12Resource> resource, const D3D12_RESOURCE_STATES before, const D3D12_RESOURCE_STATES after) noexcept {
 	D3D12_RESOURCE_BARRIER barrier{};
 	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;

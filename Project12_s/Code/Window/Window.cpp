@@ -1,32 +1,45 @@
-#include "Window.h"
+ï»¿#include "Window.h"
 
 #include "../Input/Input.h"
 #include <vector>
 
 #include <cassert>
 
-//ƒJ[ƒ\ƒ‹—H•Â
+
+/// <summary>
+/// ã‚«ãƒ¼ã‚½ãƒ«åˆ¶å¾¡
+/// </summary>
+/// <param name="hwnd">ãƒãƒ³ãƒ‰ãƒ«</param>
 void LockCursor(const HWND& hwnd) {
+	return;	//ã‚«ãƒ¼ã‚½ãƒ«ãŒç”»é¢å†…ã«ç•™ã¾ã‚‹ç†ç”±ãŒç„¡ã„ãŸã‚ã€ç„¡åŠ¹åŒ–
+
 	if (!hwnd) {
 		ClipCursor(nullptr);
 		return;
 	}
 	RECT rect{};
-	//•`‰æ”ÍˆÍæ“¾
+	//æç”»ç¯„å›²å–å¾—
 	GetClientRect(hwnd, &rect);
-	//ƒXƒNƒŠ[ƒ“À•W‚É•ÏŠ·
+	//ã‚¹ã‚¯ãƒªãƒ¼ãƒ³åº§æ¨™ã«å¤‰æ›
 	POINT LT = { rect.left, rect.top };
 	POINT RB = { rect.right, rect.bottom };
 	ClientToScreen(hwnd, &LT);
 	ClientToScreen(hwnd, &RB);
-	//Äİ’è
+	//å†è¨­å®š
 	RECT clipRect = { LT.x, LT.y, RB.x, RB.y };
-	//§ŒÀ
+	//åˆ¶é™
 	ClipCursor(&clipRect);
 }
 
-//ƒEƒBƒ“ƒhƒEƒvƒƒV[ƒWƒƒ
-LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+/// <summary>
+/// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ—ãƒ­â€•ã‚¸ãƒ£ãƒ¼
+/// </summary>
+/// <param name="hwnd">ãƒãƒ³ãƒ‰ãƒ«</param>
+/// <param name="uMsg">ç™ºç”Ÿã—ãŸãƒ¡ãƒƒã‚»ãƒ¼ã‚¸</param>
+/// <param name="wParam">è¿½åŠ æƒ…å ±_1</param>
+/// <param name="lParam">è¿½åŠ æƒ…å ±_2</param>
+/// <returns>çµæœ</returns>
+[[nodiscard]] LRESULT Window::MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 
 	auto mouseX = LOWORD(lParam);
 	auto mouseY = HIWORD(lParam);
@@ -42,30 +55,30 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam
 		}
 		break;
 
-	case WM_DESTROY:	//ƒEƒBƒ“ƒhƒE‚ª”jŠü‚³‚ê‚½‚Æ‚«‚Ìˆ—
+	case WM_DESTROY:	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒç ´æ£„ã•ã‚ŒãŸã¨ãã®å‡¦ç†
 		LockCursor(nullptr);
 		PostQuitMessage(0);
 		return 0;
 
-	case WM_CLOSE:		//ƒEƒBƒ“ƒhƒE‚ª•Â‚¶‚ç‚ê‚½‚Æ‚«‚Ìˆ—
+	case WM_CLOSE:		//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒé–‰ã˜ã‚‰ã‚ŒãŸã¨ãã®å‡¦ç†
 		DestroyWindow(hwnd);
 		return 0;
 
 
-	case WM_KEYDOWN:	//ƒL[‚ª‰Ÿ‚³‚ê‚½‚Æ‚«‚Ìˆ—
-		if (wParam == VK_ESCAPE) {	//ESC ƒL[‚ª‰Ÿ‚³‚ê‚½ê‡
+	case WM_KEYDOWN:	//ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸã¨ãã®å‡¦ç†
+		if (wParam == VK_ESCAPE) {	//ESC ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸå ´åˆ
 			LockCursor(nullptr);
 		}
 		return 0;
 
-	case WM_LBUTTONDOWN: // ¶ƒNƒŠƒbƒN
-	case WM_RBUTTONDOWN: // ‰EƒNƒŠƒbƒN
+	case WM_LBUTTONDOWN: // å·¦ã‚¯ãƒªãƒƒã‚¯æ™‚
+	case WM_RBUTTONDOWN: // å³ã‚¯ãƒªãƒƒã‚¯æ™‚
 		if (GetActiveWindow() == hwnd) {
 			LockCursor(hwnd);
 		}
 		break;
 
-	case WM_INPUT:	//ƒCƒ“ƒvƒbƒg
+	case WM_INPUT:	//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆ
 		UINT dwSize = 0;
 		GetRawInputData((HRAWINPUT)lParam, RID_INPUT, nullptr, &dwSize, sizeof(RAWINPUTHEADER));
 
@@ -74,7 +87,7 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam
 			if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, buff.data(), &dwSize, sizeof(RAWINPUTHEADER)) == dwSize) {
 				auto& raw = *(RAWINPUT*)buff.data();
 				if (raw.header.dwType == RIM_TYPEMOUSE) {
-					// ƒ}ƒEƒX‚Ì‘Š‘Î“I‚ÈˆÚ“®—Êi‰Á‘¬–³‚µ‚Ì¶‚Ì”’lj
+					// ãƒã‚¦ã‚¹ã®ç›¸å¯¾çš„ãªç§»å‹•é‡ï¼ˆåŠ é€Ÿç„¡ã—ã®ç”Ÿã®æ•°å€¤ï¼‰
 					LONG x = raw.data.mouse.lLastX;
 					LONG y = raw.data.mouse.lLastY;
 
@@ -90,20 +103,24 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam
 	return DefWindowProc(hwnd, uMsg, wParam, lParam);
 };
 
-//ƒEƒBƒ“ƒhƒE¶¬
-//ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹@ƒ^ƒCƒgƒ‹@(ƒEƒBƒ“ƒhƒEƒTƒCƒY)
-//¶¬¬Œ÷Atrue
+/// <summary>
+/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç”Ÿæˆ
+/// </summary>
+/// <param name="hInstance">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«</param>
+/// <param name="title">ã‚¿ã‚¤ãƒˆãƒ«</param>
+/// <param name="s">(ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º)</param>
+/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Window::Create(const HINSTANCE hInstance, const wchar_t* title, const std::pair<uint16_t, uint16_t> s) noexcept {
 	RECT windowSize;
 	SystemParametersInfo(SPI_GETWORKAREA, 0, &windowSize, 0);
 	std::pair<uint16_t, uint16_t> workSpace = { windowSize.right - windowSize.left, windowSize.bottom - windowSize.top };
 
-	//ƒEƒBƒ“ƒhƒEƒTƒCƒY‚Ìw’è‚ª‚È‚¢ê‡‚ÍFullScreen‚Åì¬‚·‚é
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã®æŒ‡å®šãŒãªã„å ´åˆã¯FullScreenã§ä½œæˆã™ã‚‹
 	size = s == std::pair<uint16_t, uint16_t>{} ? workSpace : s;
-	//ƒEƒBƒ“ƒhƒEo—Í‚É’†S‚É—ˆ‚é‚æ‚¤‚ÉŒvZ
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å‡ºåŠ›æ™‚ã«ä¸­å¿ƒã«æ¥ã‚‹ã‚ˆã†ã«è¨ˆç®—
 	workSpace = { (workSpace.first - size.first) * 0.5f, (workSpace.second - size.second) * 0.5f };
 
-	//ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚Ì“o˜^
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²
 	WNDCLASSEX wc{};
 	wc.cbSize = sizeof(WNDCLASSEX);
 	wc.style = CS_HREDRAW | CS_VREDRAW;
@@ -113,58 +130,65 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam
 	wc.lpszClassName = title;
 	RegisterClassExW(&wc);
 
-	//ƒEƒBƒ“ƒhƒE¶¬
-	if (FAILED(handle = CreateWindowEx(
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç”Ÿæˆ
+	handle = CreateWindowExW(
 		0, title, title,
 		WS_OVERLAPPEDWINDOW,
 		workSpace.first, workSpace.second,
 		size.first, size.second,
 		nullptr, nullptr,
-		hInstance, nullptr)
-	)) {
-		assert(false && "ƒEƒBƒ“ƒhƒE¶¬_¸”s");
+		hInstance, nullptr);
+	if (handle == nullptr) {
+		assert(false && "ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç”Ÿæˆ_å¤±æ•—");
 		return false;
 	}
-	//RawInput“o˜^
+
+	//RawInputç™»éŒ²
 	RAWINPUTDEVICE rawInput{};
 	rawInput.usUsagePage = 0x01;
 	rawInput.usUsage = 0x02;
 	rawInput.dwFlags = RIDEV_INPUTSINK;
 	rawInput.hwndTarget = handle;
 	if (!RegisterRawInputDevices(&rawInput, 1, sizeof(rawInput))) {
-		assert(false && "RawInputƒfƒoƒCƒX“o˜^_¸”s");
+		assert(false && "RawInputãƒ‡ãƒã‚¤ã‚¹ç™»éŒ²_å¤±æ•—");
 		return false;
 	}
 
-	//ƒEƒBƒ“ƒhƒE‚Ì•\¦
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®è¡¨ç¤º
 	ShowWindow(handle, s == std::pair<uint16_t, uint16_t>{} ? SW_MAXIMIZE : SW_SHOW);
 
-	//ƒEƒBƒ“ƒhƒE‚ğXV
+	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’æ›´æ–°
 	UpdateWindow(handle);
 
 	return true;
 }
 
-//ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹æ“¾
-//ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
+
+/// <summary>
+/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«å–å¾—
+/// </summary>
+/// <returns>ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«</returns>
 [[nodiscard]] HWND Window::GetHandle() const noexcept {
 	if (!handle) {
-		assert(false && "ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹”z•z_¸”s");
+		assert(false && "ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«é…å¸ƒ_å¤±æ•—");
 		PostQuitMessage(0);
 		return nullptr;
 	}
 	return handle;
 }
 
-//ƒEƒBƒ“ƒhƒEƒTƒCƒYæ“¾
-//ƒEƒBƒ“ƒhƒEƒTƒCƒY
+/// <summary>
+/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºå–å¾—
+/// </summary>
+/// <returns>ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º</returns>
 [[nodiscard]] std::pair<uint16_t, uint16_t> Window::GetSize() const noexcept {
 	return size;
 }
 
-
-
-//ƒƒbƒZ[ƒWƒ‹[ƒv
+/// <summary>
+/// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ«ãƒ¼ãƒ—
+/// </summary>
+/// <returns>ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ ? true : false</returns>
 [[nodiscard]] bool Window::messageLoop() const noexcept {
 	MSG msg{};
 
@@ -177,13 +201,11 @@ LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam
 		TranslateMessage(&msg);
 		DispatchMessage(&msg);
 
-		//ƒL[î•ñæ“¾
+		//ã‚­ãƒ¼æƒ…å ±å–å¾—
 		static byte key[256]{};
 		if (GetKeyboardState(key)) {
 			Input::Ins().UpdateState(key);
 		}
-
 	}
-
 	return true;
 }

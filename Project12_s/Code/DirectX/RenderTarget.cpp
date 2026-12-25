@@ -1,47 +1,50 @@
-#include "RenderTarget.h"
+ï»¿#include "RenderTarget.h"
 
 #include "Heap.h"
 
 #include <cassert>
 
-//ƒoƒbƒNƒoƒbƒtƒ@[—pƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgì¬
-//DXGIƒfƒoƒCƒXQÆ@ƒXƒƒbƒvƒ`ƒFƒCƒ“QÆ
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ãƒ¼ç”¨ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒˆä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="swapChain">ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool RenderTarget::CreateBack(const DXGIDevice& dxgiDevice, const SwapChain& swapChain) noexcept {
 	DXGI_SWAP_CHAIN_DESC1 desc1{};
 	swapChain.Get()->GetDesc1(&desc1);
 
-	//ƒTƒCƒY‚ğŠm•Û
+	//ã‚µã‚¤ã‚ºã‚’ç¢ºä¿
 	renderTargets.resize(desc1.BufferCount);
-	//ƒoƒbƒNƒoƒbƒtƒ@[æ“¾
+	//ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ãƒ¼å–å¾—
 	for (int i = 0; i < renderTargets.size(); i++) {
 		if (FAILED(swapChain.Get()->GetBuffer(i, IID_PPV_ARGS(&renderTargets.at(i))))) {
-			assert(false && "ƒoƒbƒNƒoƒbƒtƒ@[æ“¾_¸”s");
+			assert(false && "ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ãƒ¼å–å¾—_å¤±æ•—");
 			return false;
 		}
 	}
 
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ìİ’è
+	//ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®è¨­å®š
 	D3D12_RENDER_TARGET_VIEW_DESC desc{};
 	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
 	desc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
 
-	//ƒq[ƒvæ“¾
+	//ãƒ’ãƒ¼ãƒ—å–å¾—
 	const auto h = HeapManager::Ins().GetHeap(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-	//ƒq[ƒvƒTƒCƒYæ“¾
+	//ãƒ’ãƒ¼ãƒ—ã‚µã‚¤ã‚ºå–å¾—
 	const auto size = dxgiDevice.GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	for (auto& target : renderTargets) {
-		//ƒq[ƒv”Ô†æ“¾
+		//ãƒ’ãƒ¼ãƒ—ç•ªå·å–å¾—
 		const auto idx = HeapManager::Ins().GetNum(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 		if (!idx.has_value()) {
-			assert(false && "RTVƒq[ƒvŠm•Û_¸”s");
+			assert(false && "RTVãƒ’ãƒ¼ãƒ—ç¢ºä¿_å¤±æ•—");
 			return false;
 		}
 		const auto index = idx.value();
-		//ƒnƒ“ƒhƒ‹æ“¾
+		//ãƒãƒ³ãƒ‰ãƒ«å–å¾—
 		auto handle = h->GetCPUDescriptorHandleForHeapStart();
 		handle.ptr += index * size;
-		//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒrƒ…[ì¬
+		//ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼ä½œæˆ
 		dxgiDevice.GetDevice()->CreateRenderTargetView(target.Get(), &desc, handle);
 		rtvHeapNum.emplace_back(index);
 	}
@@ -49,28 +52,33 @@
 	return true;
 }
 
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ìæ“¾
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®å–å¾—
+/// </summary>
+/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+/// <returns>ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12Resource* RenderTarget::Get(const UINT index) const noexcept {
 	if (index < 0 || renderTargets.size() <= index) {
-		assert(false && "ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg_”ÍˆÍŠO");
+		assert(false && "ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ_ç¯„å›²å¤–");
 		return nullptr;
 	}
 	if (!renderTargets.at(index)) {
-		assert(false && "ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg”z•z_¸”s");
+		assert(false && "ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆé…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 
 	return renderTargets.at(index).Get();
 }
 
-//CPU—pƒnƒ“ƒhƒ‹‚ğæ“¾(RTV)
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX@DXGIƒfƒoƒCƒXQÆ
-//CPU—pƒnƒ“ƒhƒ‹(RTV)
+/// <summary>
+/// CPUç”¨ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—(RTV)
+/// </summary>
+/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>CPUç”¨ãƒãƒ³ãƒ‰ãƒ«(RTV)</returns>
 [[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE RenderTarget::GetHandleCPU(const UINT index, const DXGIDevice& dxgiDevice) const noexcept {
 	if (index < 0 || renderTargets.size() <= index) {
-		assert(false && "ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg_”ÍˆÍŠO");
+		assert(false && "ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ_ç¯„å›²å¤–");
 		return D3D12_CPU_DESCRIPTOR_HANDLE();
 	}
 

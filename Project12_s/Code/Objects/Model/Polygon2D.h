@@ -1,21 +1,30 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Temp/Model.h"
 #include "../../DirectX/Comm_Fence.h"
 #include "../Const/ConstantBuffer.h"
 
-//“ñŸŒ³ƒIƒuƒWƒFƒNƒgŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// äºŒæ¬¡å…ƒã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class Polygon2D final : public Model{
 public:
 	Polygon2D() = default;
 	~Polygon2D() = default;
 
-	//’¸“__w”_ƒoƒbƒtƒ@[ì¬
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒg_ƒtƒFƒ“ƒXQÆ@ƒeƒNƒXƒ`ƒƒ\ƒpƒX
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// é ‚ç‚¹_æŒ‡æ•°_ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆ_ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+	/// <param name="path">ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒ‘ã‚¹</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice, Comm_Fence& comm_fence, const wchar_t* path) noexcept;
 
-	//ƒIƒuƒWƒFƒNƒg•`‰æ
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒŠƒXƒgQÆ
+	/// <summary>
+	/// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæç”»
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 	void Draw(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept;
 };

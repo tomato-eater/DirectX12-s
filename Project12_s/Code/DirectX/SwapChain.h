@@ -1,23 +1,38 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../Window/Window.h"
 #include "CommandQueue.h"
 
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class SwapChain final {
-	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain;	//ƒXƒƒbƒvƒ`ƒFƒCƒ“
+	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain;	//ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	SwapChain() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~SwapChain() = default;
 
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“ì¬
-	//ƒEƒBƒ“ƒhƒE‚ÌQÆ@ƒoƒbƒtƒ@\”@DXGIƒfƒoƒCƒX‚ÌQÆ@ƒRƒ}ƒ“ƒhƒOƒ‹[ƒv‚ÌQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ä½œæˆ
+	/// </summary>
+	/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å‚ç…§</param>
+	/// <param name="bufferCount">ãƒãƒƒãƒ•ã‚¡ãƒ¼æ•°</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹ã®å‚ç…§</param>
+	/// <param name="queue">ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const Window& window, const uint8_t bufferCount, const DXGIDevice& dxgiDevice, const CommandQueue& queue) noexcept;
 
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìæ“¾
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³å‚ç…§
+	/// </summary>
+	/// <returns>ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] IDXGISwapChain4* Get() const noexcept;
 
 };

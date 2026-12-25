@@ -1,22 +1,37 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Temp/Model.h"
 #include "../../DirectX/Comm_Fence.h"
 #include "../Const/ConstantBuffer.h"
 
-//glbƒ‚ƒfƒ‹ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// glbãƒ¢ãƒ‡ãƒ«ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class GlbModel final : public Model{
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	GlbModel() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~GlbModel() = default;
 
-	//ƒ‚ƒfƒ‹ƒoƒbƒtƒ@[ì¬
-	//ƒtƒ@ƒCƒ‹ƒpƒX@DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒgQƒtƒFƒ“ƒXQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ¢ãƒ‡ãƒ«ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="filePath">ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆï¼¿ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const wchar_t* filePath, const DXGIDevice& dxgiDevice, Comm_Fence& comm_fence) noexcept;
 
-	//ƒIƒuƒWƒFƒNƒg•`‰æ
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒŠƒXƒgQÆ
+	/// <summary>
+	/// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæç”»
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 	void Draw(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept;
-};
 
+};

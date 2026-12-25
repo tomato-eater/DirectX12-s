@@ -1,4 +1,4 @@
-#include "GlbModel.h"
+ï»¿#include "GlbModel.h"
 
 #include <fastgltf/core.hpp>
 #include <fastgltf/types.hpp>
@@ -14,7 +14,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-// ƒoƒbƒtƒ@‚©‚çƒoƒCƒg—ñ‚Ìæ“ªƒ|ƒCƒ“ƒ^‚ğæ“¾‚·‚éƒwƒ‹ƒp[ŠÖ”
+// ãƒãƒƒãƒ•ã‚¡ã‹ã‚‰ãƒã‚¤ãƒˆåˆ—ã®å…ˆé ­ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—ã™ã‚‹ãƒ˜ãƒ«ãƒ‘ãƒ¼é–¢æ•°
 namespace {
 	const std::byte* GetBufferDataPtr(const fastgltf::Buffer& gltfBuffer) {
 		return std::visit([](const auto& arg) -> const std::byte* {
@@ -30,26 +30,32 @@ namespace {
 	}
 }
 
-// ƒ‚ƒfƒ‹ƒoƒbƒtƒ@[ì¬
+/// <summary>
+/// ãƒ¢ãƒ‡ãƒ«ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="filePath">ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆï¼¿ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool GlbModel::Create(const wchar_t* filePath, const DXGIDevice& dxgiDevice, Comm_Fence& comm_fence) noexcept {
-	// 1. ƒtƒ@ƒCƒ‹“Ç‚İ‚İ
+	// ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿
 	const std::filesystem::path path = filePath;
 	auto data = fastgltf::GltfDataBuffer::FromPath(filePath);
 	if (data.error() != fastgltf::Error::None) {
-		assert(false && "ƒtƒ@ƒCƒ‹“Ç‚İ‚İ_¸”s");
+		assert(false && "ãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿_å¤±æ•—");
 		return false;
 	}
 
-	// 2. ƒp[ƒX‚ÌÀs
+	// ãƒ‘ãƒ¼ã‚¹ã®å®Ÿè¡Œ
 	fastgltf::Parser parser(fastgltf::Extensions::None);
 	auto asset = parser.loadGltfBinary(data.get(), path.parent_path(), fastgltf::Options::LoadExternalBuffers | fastgltf::Options::LoadExternalImages);
 	if (asset.error() != fastgltf::Error::None) {
-		assert(false && "glTF‚Ìƒp[ƒX_¸”s");
+		assert(false && "glTFã®ãƒ‘ãƒ¼ã‚¹_å¤±æ•—");
 		return false;
 	}
 
 	if (asset->buffers.empty()) {
-		assert(false && "glTF‚Ìƒoƒbƒtƒ@[‚ª‹ó");
+		assert(false && "glTFã®ãƒãƒƒãƒ•ã‚¡ãƒ¼ãŒç©º");
 		return false;
 	}
 
@@ -58,8 +64,7 @@ namespace {
 
 	comm_fence.Reset(0);
 
-	// 3. ’¸“_EƒCƒ“ƒfƒbƒNƒX—p GPU ƒoƒbƒtƒ@‚Ìì¬
-	// bufferViews ‚ÌƒCƒ“ƒfƒbƒNƒX(i)‚Æ buffer[i] ‚ª1‘Î1‚Å‘Î‰‚·‚é‚æ‚¤‚ ‚ç‚©‚¶‚ßƒŠƒTƒCƒY‚·‚é
+	// é ‚ç‚¹ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ç”¨ GPU ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 	buffer.clear();
 	buffer.resize(asset->bufferViews.size());
 
@@ -67,7 +72,7 @@ namespace {
 		const auto& view = asset->bufferViews[i];
 		if (view.byteLength == 0) continue;
 
-		// ƒAƒNƒZƒT‚©‚çQÆ‚³‚ê‚Ä‚¢‚é bufferView ‚Ì‚İƒoƒbƒtƒ@‰»‚·‚éi‰æ‘œƒf[ƒ^‚È‚Ç‚ÍœŠOj
+		// ã‚¢ã‚¯ã‚»ã‚µã‹ã‚‰å‚ç…§ã•ã‚Œã¦ã„ã‚‹ bufferView ã®ã¿ãƒãƒƒãƒ•ã‚¡åŒ–ã™ã‚‹ï¼ˆç”»åƒãƒ‡ãƒ¼ã‚¿ãªã©ã¯é™¤å¤–ï¼‰
 		auto it = std::ranges::find_if(asset->accessors, [i](const fastgltf::Accessor& acc) {
 			return acc.bufferViewIndex.has_value() && acc.bufferViewIndex.value() == i;
 			});
@@ -77,18 +82,18 @@ namespace {
 
 		const std::byte* dataPtr = GetBufferDataPtr(asset->buffers[view.bufferIndex]);
 		if (!dataPtr) {
-			assert(false && "ƒoƒbƒtƒ@[“à‚Ìƒf[ƒ^‚ª‹ó");
+			assert(false && "ãƒãƒƒãƒ•ã‚¡ãƒ¼å†…ã®ãƒ‡ãƒ¼ã‚¿ãŒç©º");
 			return false;
 		}
 
 		std::span<const std::byte> sourceData(dataPtr + view.byteOffset, view.byteLength);
 		if (!CreateBuffer(dxgiDevice, comm_fence, sourceData.data(), sourceData.size_bytes(), buffer[i], upBuffer.emplace_back())) {
-			assert(false && "’¸“_/w”ƒoƒbƒtƒ@[ì¬_¸”s");
+			assert(false && "é ‚ç‚¹/æŒ‡æ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 			return false;
 		}
 	}
 
-	// 4. ƒeƒNƒXƒ`ƒƒ[‚Ì“Ç‚İ‚İ
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã®èª­ã¿è¾¼ã¿
 	textureBuffer.clear();
 	std::vector<std::optional<UINT>> textureHeapNums(asset->images.size());
 
@@ -109,23 +114,23 @@ namespace {
 			DirectX::TexMetadata metadata{};
 			DirectX::ScratchImage scratchImage{};
 			if (FAILED(DirectX::LoadFromWICMemory(compressedDataPtr, compressedSize, DirectX::WIC_FLAGS_DEFAULT_SRGB, &metadata, scratchImage))) {
-				assert(false && "ƒeƒNƒXƒ`ƒƒ[“Ç‚İ‚İ_¸”s");
+				assert(false && "ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼èª­ã¿è¾¼ã¿_å¤±æ•—");
 				return false;
 			}
 			if (!CreateTexture(dxgiDevice, comm_fence, metadata, *scratchImage.GetImage(0, 0, 0), textureBuffer.emplace_back(), upTexBuff.emplace_back(), textureHeapNums[tex])) {
-				assert(false && "ƒeƒNƒXƒ`ƒƒ\ƒoƒbƒtƒ@[ì¬_¸”s");
+				assert(false && "ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 				return false;
 			}
 		}
 	}
 
-	// 5. ƒƒbƒVƒ…EƒvƒŠƒ~ƒeƒBƒu‚²‚Æ‚Ì•`‰æî•ñiRenderMeshj‚Ì\’z
+	// ãƒ¡ãƒƒã‚·ãƒ¥ã”ã¨ã®æç”»æƒ…å ±ã®æ§‹ç¯‰ï¼ˆRenderMeshï¼‰
 	renMesh.clear();
 	for (const auto& mesh : asset->meshes) {
 		for (const auto& prim : mesh.primitives) {
 			RenderMesh& rMesh = renMesh.emplace_back();
 
-			// (A) ƒ}ƒeƒŠƒAƒ‹‚©‚çƒeƒNƒXƒ`ƒƒ[‚Ìƒq[ƒv”Ô†‚ğæ“¾
+			// ãƒãƒ†ãƒªã‚¢ãƒ«ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã®ãƒ’ãƒ¼ãƒ—ç•ªå·ã‚’å–å¾—
 			if (prim.materialIndex.has_value()) {
 				const auto& mat = asset->materials[prim.materialIndex.value()];
 				if (mat.pbrData.baseColorTexture.has_value()) {
@@ -138,12 +143,13 @@ namespace {
 					}
 				}
 			}
-			// ƒ}ƒeƒŠƒAƒ‹Œo—R‚Å•R•t‚©‚È‚©‚Á‚½ê‡A“Ç‚İ‚ñ‚¾1–‡–Ú‚ÌƒeƒNƒXƒ`ƒƒ[‚ğŠ„‚è“–‚Ä‚é•ÛŒ¯
+
+			// ãƒãƒ†ãƒªã‚¢ãƒ«çµŒç”±ã§ç´ä»˜ã‹ãªã‹ã£ãŸå ´åˆã€èª­ã¿è¾¼ã‚“ã 1æšç›®ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ã‚’å‰²ã‚Šå½“ã¦ã‚‹
 			if (!rMesh.heapNum.has_value() && !textureHeapNums.empty()) {
 				rMesh.heapNum = textureHeapNums[0];
 			}
 
-			// (B) ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒrƒ…[
+			// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼
 			if (prim.indicesAccessor.has_value()) {
 				const auto& accessor = asset->accessors[prim.indicesAccessor.value()];
 				if (accessor.bufferViewIndex.has_value()) {
@@ -160,7 +166,7 @@ namespace {
 				}
 			}
 
-			// (C) ’¸“_ƒoƒbƒtƒ@ƒrƒ…[ (POSITION -> ƒXƒƒbƒg0)
+			// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ (POSITION ã‚¹ãƒ­ãƒƒãƒˆ0)
 			if (auto posIt = prim.findAttribute("POSITION"); posIt != prim.attributes.end()) {
 				const auto& accessor = asset->accessors[posIt->accessorIndex];
 				if (accessor.bufferViewIndex.has_value()) {
@@ -176,7 +182,7 @@ namespace {
 				}
 			}
 
-			// (D) ’¸“_ƒoƒbƒtƒ@ƒrƒ…[ (TEXCOORD_0 -> ƒXƒƒbƒg1)
+			// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ (TEXCOORD_0 ã‚¹ãƒ­ãƒƒãƒˆ1)
 			if (auto uvIt = prim.findAttribute("TEXCOORD_0"); uvIt != prim.attributes.end()) {
 				const auto& accessor = asset->accessors[uvIt->accessorIndex];
 				if (accessor.bufferViewIndex.has_value()) {
@@ -192,7 +198,7 @@ namespace {
 				}
 			}
 
-			// (E) ’¸“_ƒoƒbƒtƒ@ƒrƒ…[ (NORMAL -> ƒXƒƒbƒg2)
+			// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ (NORMAL ã‚¹ãƒ­ãƒƒãƒˆ2)
 			if (auto normIt = prim.findAttribute("NORMAL"); normIt != prim.attributes.end()) {
 				const auto& accessor = asset->accessors[normIt->accessorIndex];
 				if (accessor.bufferViewIndex.has_value()) {
@@ -210,14 +216,18 @@ namespace {
 		}
 	}
 
-	// 6. ƒRƒ}ƒ“ƒhÀs‚Æ“]‘—Š®—¹‘Ò‹@
+	// ã‚³ãƒãƒ³ãƒ‰å®Ÿè¡Œã¨è»¢é€å®Œäº†å¾…æ©Ÿ
 	comm_fence.Execute();
 	comm_fence.WaitFence();
 
 	return true;
 }
 
-// ƒIƒuƒWƒFƒNƒg•`‰æ
+/// <summary>
+/// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæç”»
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 void GlbModel::Draw(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept {
 	auto handle = HeapManager::Ins().GetHeap(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV)->GetGPUDescriptorHandleForHeapStart();
 	const auto handleSize = dxgiDevice.GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);

@@ -1,28 +1,41 @@
-#pragma once
+﻿#pragma once
 
 #include <d3dcompiler.h>
 #include <wrl/client.h>
 
-//VS_PS�V�F�[�_�[�Ǘ��N���X
+/// <summary>
+/// VS_PSシェーダー管理クラス
+/// </summary>
 class Shader {
-	Microsoft::WRL::ComPtr<ID3DBlob> vs{};	//�V�F�[�_�[�I�u�W�F�N�g
-	Microsoft::WRL::ComPtr<ID3DBlob> ps{};	//�V�F�[�_�[�I�u�W�F�N�g
+	Microsoft::WRL::ComPtr<ID3DBlob> vs{};	//シェーダーオブジェクト
+	Microsoft::WRL::ComPtr<ID3DBlob> ps{};	//シェーダーオブジェクト
 
 public:
+	/// <summary>
+	/// コンストラクタ
+	/// </summary>
 	Shader() = default;
+	/// <summary>
+	/// デストラクタ
+	/// </summary>
 	~Shader() = default;
 
-	//�V�F�[�_�[�I�u�W�F�N�g�쐬
-	//�V�F�[�_�[�p�X�@
-	//�쐬�������Atrue
+	/// <summary>
+	/// シェーダーオブジェクト作成
+	/// </summary>
+	/// <param name="path">シェーダーパス</param>
+	/// <returns>作成成功 ? true : false </returns>
 	[[nodiscard]] bool Create(const wchar_t* path) noexcept;
 
-	//�V�F�[�_�[�I�u�W�F�N�g�̎擾
-	//�V�F�[�_�[�I�u�W�F�N�g�̃|�C���^�[
+	/// <summary>
+	/// シェーダーオブジェクトの取得
+	/// </summary>
+	/// <returns>シェーダーオブジェクトのポインター</returns>
 	[[nodiscard]] ID3DBlob* GetVS() const noexcept;
 
-	//�V�F�[�_�[�I�u�W�F�N�g�̎擾
-	//�V�F�[�_�[�I�u�W�F�N�g�̃|�C���^�[
+	/// <summary>
+	/// シェーダーオブジェクトの取得
+	/// </summary>
+	/// <returns>シェーダーオブジェクトのポインター</returns>
 	[[nodiscard]] ID3DBlob* GetPS() const noexcept;
 };
-

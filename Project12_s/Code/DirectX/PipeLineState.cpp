@@ -1,19 +1,19 @@
-#include "PipeLineState.h"
+ï»¿#include "PipeLineState.h"
 
 #include <cassert>
 
-//ƒ‰ƒXƒ^ƒ‰ƒCƒYƒXƒe[ƒg@•\— –Ê•\¦‚È‚Ç
+//ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚ºã‚¹ãƒ†ãƒ¼ãƒˆã€€è¡¨è£é¢è¡¨ç¤ºãªã©
 D3D12_RASTERIZER_DESC Rasterizer()
 {
 	D3D12_RASTERIZER_DESC rasterDesc{};
-	rasterDesc.FillMode = D3D12_FILL_MODE_SOLID;//“h‚è‚Â‚Ô‚·
-	rasterDesc.CullMode = D3D12_CULL_MODE_NONE;	//•\— –Ê•\¦”»’f
-	rasterDesc.FrontCounterClockwise = true;	//•`‰æ•`‰æ‡‚ğ”½Œv‰ñ‚è‚É‚·‚é
+	rasterDesc.FillMode = D3D12_FILL_MODE_SOLID;//å¡—ã‚Šã¤ã¶ã™
+	rasterDesc.CullMode = D3D12_CULL_MODE_NONE;	//è¡¨è£é¢è¡¨ç¤ºåˆ¤æ–­
+	rasterDesc.FrontCounterClockwise = true;	//æç”»æç”»é †ã‚’åæ™‚è¨ˆå›ã‚Šã«ã™ã‚‹
 	rasterDesc.DepthBias = D3D12_DEFAULT_DEPTH_BIAS;
 	rasterDesc.DepthBiasClamp = D3D12_DEFAULT_DEPTH_BIAS_CLAMP;
 	rasterDesc.SlopeScaledDepthBias = D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS;
-	rasterDesc.DepthClipEnable = true;		//[“x•ûŒü‚ÌƒNƒŠƒbƒsƒ“ƒO
-	rasterDesc.MultisampleEnable = false;		//ƒAƒ“ƒ`ƒGƒCƒŠƒAƒX
+	rasterDesc.DepthClipEnable = true;		//æ·±åº¦æ–¹å‘ã®ã‚¯ãƒªãƒƒãƒ”ãƒ³ã‚°
+	rasterDesc.MultisampleEnable = false;		//ã‚¢ãƒ³ãƒã‚¨ã‚¤ãƒªã‚¢ã‚¹
 	rasterDesc.AntialiasedLineEnable = false;
 	rasterDesc.ForcedSampleCount = 0;
 	rasterDesc.ConservativeRaster = D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF;
@@ -21,9 +21,9 @@ D3D12_RASTERIZER_DESC Rasterizer()
 	return rasterDesc;
 }
 
-//ƒuƒŒƒ“ƒh
+//ãƒ–ãƒ¬ãƒ³ãƒ‰
 D3D12_BLEND_DESC Blend(int type) {
-	//ƒuƒŒƒ“ƒhƒXƒe[ƒg
+	//ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¹ãƒ†ãƒ¼ãƒˆ
 	D3D12_RENDER_TARGET_BLEND_DESC blendDesc{};
 	blendDesc.BlendEnable = false;
 	blendDesc.LogicOpEnable = false;
@@ -36,8 +36,8 @@ D3D12_BLEND_DESC Blend(int type) {
 	blendDesc.RenderTargetWriteMask = D3D12_COLOR_WRITE_ENABLE_ALL;
 
 	D3D12_BLEND_DESC blend{};
-	blend.AlphaToCoverageEnable = false;	//ƒAƒ‹ƒtƒ@‘ÎƒJƒoƒŒƒbƒW
-	blend.IndependentBlendEnable = false;	//“¯ƒŒƒ“ƒ_[ƒ^[ƒQƒbƒg‚Å“Æ—§‚³‚¹‚é‚©
+	blend.AlphaToCoverageEnable = false;	//ã‚¢ãƒ«ãƒ•ã‚¡å¯¾ã‚«ãƒãƒ¬ãƒƒã‚¸
+	blend.IndependentBlendEnable = false;	//åŒæ™‚ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã§ç‹¬ç«‹ã•ã›ã‚‹ã‹
 	for (auto& target : blend.RenderTarget) {
 		target = blendDesc;
 	}
@@ -45,7 +45,7 @@ D3D12_BLEND_DESC Blend(int type) {
 	return blend;
 }
 
-//ƒfƒvƒXƒXƒe[ƒg
+//ãƒ‡ãƒ—ã‚¹ã‚¹ãƒ†ãƒ¼ãƒˆ
 D3D12_DEPTH_STENCIL_DESC Depth(bool depth)
 {
 	D3D12_DEPTH_STENCIL_DESC depthDesc{};
@@ -57,11 +57,18 @@ D3D12_DEPTH_STENCIL_DESC Depth(bool depth)
 	return depthDesc;
 }
 
-//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬
-//’¸“_ƒVƒF[ƒ_[QÆ@ƒsƒNƒZƒ‹ƒVƒF[ƒ_[QÆ@ƒCƒ“ƒvƒbƒgƒŒƒCƒAƒEƒg@DXGIƒfƒoƒCƒXQÆ@ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[QÆ@ƒuƒŒƒ“ƒhƒ^ƒCƒv@[“xİ’è
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ
+/// </summary>
+/// <param name="shader">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼å‚ç…§</param>
+/// <param name="input">ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="rootSig">ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼å‚ç…§</param>
+/// <param name="type">ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¿ã‚¤ãƒ—</param>
+/// <param name="depth">æ·±åº¦è¨­å®š</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool PipeLineState::Create(const Shader& shader, const Element input, const DXGIDevice& dxgiDevice, const RootSignature& rootSig, const int type, const bool depth) noexcept {
-	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìİ’è
+	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 	D3D12_GRAPHICS_PIPELINE_STATE_DESC pipDesc{};
 	pipDesc.pRootSignature = rootSig.Get();
 	pipDesc.VS = { shader.GetVS()->GetBufferPointer(), shader.GetVS()->GetBufferSize() };
@@ -77,19 +84,21 @@ D3D12_DEPTH_STENCIL_DESC Depth(bool depth)
 	pipDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
 	pipDesc.DSVFormat = DXGI_FORMAT_D32_FLOAT;
 	pipDesc.SampleDesc = { 1, 0 };
-	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬
+	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateGraphicsPipelineState(&pipDesc, IID_PPV_ARGS(&pipeLineState)))) {
-		assert(false && "ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬_¸”s");
+		assert(false && "ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìæ“¾
-//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®å–å¾—
+/// </summary>
+/// <returns>ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12PipelineState* PipeLineState::Get() const noexcept {
 	if (!pipeLineState) {
-		assert(false && "ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg”z•z_¸”s");
+		assert(false && "ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆé…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return pipeLineState.Get();

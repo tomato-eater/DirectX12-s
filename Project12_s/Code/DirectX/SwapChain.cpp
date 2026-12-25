@@ -1,15 +1,20 @@
-#include "SwapChain.h"
+ï»¿#include "SwapChain.h"
 
 #include <cassert>
 
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“ì¬
-//ƒEƒBƒ“ƒhƒE‚ÌQÆ@ƒoƒbƒtƒ@[”@DXGIƒfƒoƒCƒX‚ÌQÆ@ƒRƒ}ƒ“ƒhƒOƒ‹[ƒv‚ÌQÆ
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ä½œæˆ
+/// </summary>
+/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å‚ç…§</param>
+/// <param name="bufferCount">ãƒãƒƒãƒ•ã‚¡ãƒ¼æ•°</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹ã®å‚ç…§</param>
+/// <param name="queue">ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool SwapChain::Create(const Window& window, const uint8_t bufferCount, const DXGIDevice& dxgiDevice, const CommandQueue& queue) noexcept {
-    //ƒTƒCƒY‚Ìæ“¾
+    //ã‚µã‚¤ã‚ºã®å–å¾—
     const auto size = window.GetSize();
 
-    //ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìİ’è
+    //ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®è¨­å®š
     DXGI_SWAP_CHAIN_DESC1 desc{};
     desc.BufferCount = bufferCount;
     desc.Width = size.first;
@@ -24,25 +29,27 @@
     desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
 
     Microsoft::WRL::ComPtr<IDXGISwapChain1> swap1{};
-    //ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìì¬
+    //ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®ä½œæˆ
     if (FAILED(dxgiDevice.GetFactory()->CreateSwapChainForHwnd(queue.Get(), window.GetHandle(), &desc, nullptr, nullptr, &swap1))) {
-        assert(false && "ƒXƒƒbƒvƒ`ƒFƒCƒ“ì¬_¸”s");
+        assert(false && "ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //ƒXƒƒbƒvƒ`ƒFƒCƒ“ƒAƒbƒvƒf[ƒg
+    //ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆ
     if (FAILED(swap1->QueryInterface(IID_PPV_ARGS(&swapChain)))) {
-        assert(false && "ƒXƒƒbƒvƒ`ƒFƒCƒ“XV_¸”s");
+        assert(false && "ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³æ›´æ–°_å¤±æ•—");
         return false;
     }
 
     return true;
 }
 
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìæ“¾
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³å‚ç…§
+/// </summary>
+/// <returns>ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] IDXGISwapChain4* SwapChain::Get() const noexcept {
     if (!swapChain) {
-        assert(false && "ƒXƒƒbƒvƒ`ƒFƒCƒ“”z•z_¸”s");
+        assert(false && "ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³é…å¸ƒ_å¤±æ•—");
         return nullptr;
     }
     return swapChain.Get();

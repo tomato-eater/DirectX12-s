@@ -1,27 +1,35 @@
-#pragma once
+ï»¿#pragma once
 
 #include "DXGIDevice.h"
 #include <cstdint>
 
-//ƒtƒFƒ“ƒXŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ãƒ•ã‚§ãƒ³ã‚¹ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class Fence final {
-	Microsoft::WRL::ComPtr<ID3D12Fence> fence{};	//ƒtƒFƒ“ƒX
-	HANDLE event{};
+	Microsoft::WRL::ComPtr<ID3D12Fence> fence{};	//ãƒ•ã‚§ãƒ³ã‚¹
+	HANDLE event{};		//ãƒ•ã‚§ãƒ³ã‚¹ã®ã‚¤ãƒ™ãƒ³ãƒˆ
 
 public:
 	Fence() = default;
 	~Fence() = default;
 
-	//ƒtƒFƒ“ƒX_ƒCƒxƒ“ƒgì¬
-	//DXGIƒfƒoƒCƒXQÆ
-	//—¼Òì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ•ã‚§ãƒ³ã‚¹_ã‚¤ãƒ™ãƒ³ãƒˆä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>å…¨ã¦ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice) noexcept;
 
-	//ƒtƒFƒ“ƒX‚ÌŠm”F
-	//ƒtƒFƒ“ƒX’l
+	/// <summary>
+	/// ãƒ•ã‚§ãƒ³ã‚¹ã®ç¢ºèª
+	/// </summary>
+	/// <param name="value">ãƒ•ã‚§ãƒ³ã‚¹ã®å€¤</param>
 	void Check(const uint64_t value) const noexcept;
 
-	//ƒtƒFƒ“ƒX‚Ìæ“¾
-	//ƒtƒFƒ“ƒX‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ãƒ•ã‚§ãƒ³ã‚¹ã®å–å¾—
+	/// </summary>
+	/// <returns>ãƒ•ã‚§ãƒ³ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12Fence* GetFence() const noexcept;
 };

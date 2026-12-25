@@ -1,61 +1,80 @@
-#pragma once
+ï»¿#pragma once
 
 #include <Windows.h>
 #include <array>
 
-//“ü—ÍŠÇ—ƒNƒ‰ƒX@ƒVƒ“ƒOƒ‹ƒgƒ“
+/// <summary>
+/// å…¥åŠ›ç®¡ç†ã‚¯ãƒ©ã‚¹ã€€ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ãƒ‘ã‚¿ãƒ¼ãƒ³
+/// </summary>
 class Input final {
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	Input() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~Input() = default;
 
+	//ã‚³ãƒ”ãƒ¼ç¦æ­¢
 	Input(const Input& r) = delete;
 	Input& operator=(const Input& r) = delete;
+	//ãƒ ãƒ¼ãƒ–ç¦æ­¢
 	Input(Input&& r) = delete;
 	Input& operator=(Input&& r) = delete;
 
 
-	std::array<byte, 256> state{};		//ƒL[î•ñ”z—ñ
-	std::array<byte, 256> prevState{};	//ƒL[î•ñ”z—ñ
+	std::array<byte, 256> state{};		//ã‚­ãƒ¼æƒ…å ±é…åˆ—
+	std::array<byte, 256> prevState{};	//ã‚­ãƒ¼æƒ…å ±é…åˆ—
 
-	std::array<float, 2> mouse{};
+	std::array<float, 2> mouse{};	//ãƒã‚¦ã‚¹æƒ…å ±
 
 public:
 
-	//ƒCƒ“ƒXƒ^ƒ“ƒXæ“¾
-	//ƒCƒ“ƒXƒ^ƒ“ƒXQÆ
+	/// <summary>
+	/// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹å–å¾—
+	/// </summary>
+	/// <returns>ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹å‚ç…§</returns>
 	static Input& Ins() noexcept {
 		static Input instance;
 		return instance;
 	}
 
-
-	//“ü—Íî•ñXV
+	/// <summary>
+	/// å…¥åŠ›æƒ…å ±æ›´æ–°
+	/// </summary>
 	void Update() noexcept;
-
-
-
-	//“ü—Íó‘ÔXV
-	//ƒL[î•ñ
+	
+	/// <summary>
+	/// å…¥åŠ›çŠ¶æ…‹æ›´æ–°
+	/// </summary>
+	/// <param name="pState">ã‚­ãƒ¼æƒ…å ±</param>
 	void UpdateState(void* pState) noexcept;
 
-	//“ü—Íî•ñæ“¾
-	//æ“¾‚µ‚½‚¢î•ñ
-	//‰Ÿ‚³‚ê‚Ä‚¢‚é‚È‚çAtrue
+	/// <summary>
+	/// å…¥åŠ›æƒ…å ±å–å¾—
+	/// </summary>
+	/// <param name="key">å–å¾—ã—ãŸã„æƒ…å ±</param>
+	/// <returns>æŠ¼ã•ã‚Œã¦ã„ã‚‹ ? true : false </returns>
 	[[nodiscard]] bool PressKey(const uint16_t key) const noexcept;
 
-	//“ü—Íî•ñæ“¾
-	//æ“¾‚µ‚½‚¢î•ñ
-	//‰Ÿ‚³‚ê‚½‚çAtrue
+	/// <summary>
+	/// å…¥åŠ›æƒ…å ±å–å¾—
+	/// </summary>
+	/// <param name="key">å–å¾—ã—ãŸã„æƒ…å ±</param>
+	/// <returns>æŠ¼ã•ã‚ŒãŸ ? true : false </returns>
 	[[nodiscard]] bool TriggerKey(const uint16_t key) const noexcept;
 
-
-	//ƒ}ƒEƒXˆÚ“®—Ê“o˜^
-	//ƒ}ƒEƒXˆÚ“®—Ê
+	/// <summary>
+	///ã€€ãƒã‚¦ã‚¹ç§»å‹•é‡ç™»éŒ²
+	/// </summary>
+	/// <param name="x">ãƒã‚¦ã‚¹ç§»å‹•é‡ X</param>
+	/// <param name="y">ãƒã‚¦ã‚¹ç§»å‹•é‡ Y</param>
 	void UpdateMouse(float x, float y) noexcept;
 
-	//ƒ}ƒEƒXˆÚ“®—Êæ“¾
-	//ƒ}ƒEƒXˆÚ“®—Ê
+	/// <summary>
+	/// ãƒã‚¦ã‚¹ç§»å‹•é‡å–å¾—
+	/// </summary>
+	/// <returns>ãƒã‚¦ã‚¹ç§»å‹•é‡</returns>
 	std::array<float, 2> GetMouseMove() noexcept;
-
-
 };

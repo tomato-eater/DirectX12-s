@@ -1,34 +1,52 @@
-#pragma once
+ï»¿#pragma once
 
 #include <vector>
 #include "SwapChain.h"
 
-//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class RenderTarget final {
-	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> renderTargets{};	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg
-	std::vector<UINT> rtvHeapNum{};	//rtvƒq[ƒv”Ô†
+	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> renderTargets{};	//ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ
+	std::vector<UINT> rtvHeapNum{};	//rtvãƒ’ãƒ¼ãƒ—ç•ªå·
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	RenderTarget() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~RenderTarget() = default;
 
-	//ƒoƒbƒNƒoƒbƒtƒ@[—pƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgì¬
-	//DXGIƒfƒoƒCƒXQÆ@ƒXƒƒbƒvƒ`ƒFƒCƒ“QÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ãƒ¼ç”¨ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒˆä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="swapChain">ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool CreateBack(const DXGIDevice& dxgiDevice, const SwapChain& swapChain) noexcept;
 
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ìæ“¾
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®å–å¾—
+	/// </summary>
+	/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+	/// <returns>ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12Resource* Get(const UINT index) const noexcept;
-
-	//CPU—pƒnƒ“ƒhƒ‹‚ğæ“¾(RTV)
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX@DXGIƒfƒoƒCƒXQÆ
-	//CPU—pƒnƒ“ƒhƒ‹(RTV)
+	
+	/// <summary>
+	/// CPUç”¨ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—(RTV)
+	/// </summary>
+	/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>CPUç”¨ãƒãƒ³ãƒ‰ãƒ«(RTV)</returns>
 	[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetHandleCPU(const UINT index, const DXGIDevice& dxgiDevice) const noexcept;
 
-	//GPU—pƒnƒ“ƒhƒ‹‚Ìæ“¾(CSU)
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX
-	//GPU—pƒnƒ“ƒhƒ‹(CSU)
+	/// <summary>
+	/// GPUç”¨ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—(CSU)
+	/// </summary>
+	/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+	/// <returns>GPUç”¨ãƒãƒ³ãƒ‰ãƒ«(CSU)</returns>
 	[[nodiscard]] D3D12_GPU_DESCRIPTOR_HANDLE GetHandleGPU(const UINT index) const noexcept;
 };
