@@ -1,21 +1,24 @@
-#include "DepthBuffer.h"
+ï»¿#include "DepthBuffer.h"
 
 #include "Heap.h"
 
 #include <cassert>
 
-//[“xƒoƒbƒtƒ@[ì¬
-//ƒEƒBƒ“ƒhƒEQÆ@DXGIƒfƒoƒCƒXQÆ
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å‚ç…§</param>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool DepthBuffer::Create(const Window& window, const DXGIDevice& dxgiDevice) noexcept {
 	auto size = window.GetSize();
-	//ƒvƒƒpƒeƒB[‚Ì€”õ
+	//ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ãƒ¼ã®æº–å‚™
 	D3D12_HEAP_PROPERTIES hProp{
 		.Type = D3D12_HEAP_TYPE_DEFAULT,
 		.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_UNKNOWN,
 		.MemoryPoolPreference = D3D12_MEMORY_POOL_UNKNOWN
 	};
-	//ƒŠƒ\[ƒX‚Ì€”õ
+	//ãƒªã‚½ãƒ¼ã‚¹ã®æº–å‚™
 	D3D12_RESOURCE_DESC rDesc{
 		.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D,
 		.Width = size.first,
@@ -27,13 +30,13 @@
 		.Layout = D3D12_TEXTURE_LAYOUT_UNKNOWN,
 		.Flags = D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL
 	};
-	//ƒoƒŠƒ…[‚Ì€”õ
+	//ãƒãƒªãƒ¥ãƒ¼ã®æº–å‚™
 	D3D12_CLEAR_VALUE value{};			
 	value.DepthStencil.Depth = 1.0f;
 	value.Format = DXGI_FORMAT_D32_FLOAT;
-	//ƒfƒvƒXƒoƒbƒtƒ@ì¬
+	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_DEPTH_WRITE, &value, IID_PPV_ARGS(&buffer)))) {
-		assert(false && "[“xƒoƒbƒtƒ@[ì¬_¸”s");
+		assert(false && "æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	D3D12_DEPTH_STENCIL_VIEW_DESC dsv{ 
@@ -45,22 +48,24 @@
 	handle = HeapManager::Ins().GetHeap(D3D12_DESCRIPTOR_HEAP_TYPE_DSV)->GetCPUDescriptorHandleForHeapStart();
 	auto heapNumOp = HeapManager::Ins().GetNum(D3D12_DESCRIPTOR_HEAP_TYPE_DSV);
 	if (!heapNumOp.has_value()) {
-		assert(false && "DSVƒq[ƒvŠm•Û_¸”s");
+		assert(false && "DSVãƒ’ãƒ¼ãƒ—ç¢ºä¿_å¤±æ•—");
 		return false;
 	}
 	heapNum = heapNumOp.value();
 	handle.ptr += heapNum * dxgiDevice.GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_DSV);
-	//[“xƒrƒ…[ì¬
+	//æ·±åº¦ãƒ“ãƒ¥ãƒ¼ä½œæˆ
 	dxgiDevice.GetDevice()->CreateDepthStencilView(buffer.Get(), &dsv, handle);
 
 	return true;
 }
 
-//[“xƒnƒ“ƒhƒ‹‚Ìæ“¾
-//[“xƒnƒ“ƒhƒ‹
+/// <summary>
+/// æ·±åº¦ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
+/// </summary>
+/// <returns>æ·±åº¦ãƒãƒ³ãƒ‰ãƒ«</returns>
 [[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE DepthBuffer::GetHandle() const noexcept {
 	if (handle.ptr < 0) {
-		assert(false && "[“xƒoƒbƒtƒ@[_–¢ì¬");
+		assert(false && "æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼_æœªä½œæˆ");
 		return D3D12_CPU_DESCRIPTOR_HANDLE{};
 	}
 	return handle;

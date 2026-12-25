@@ -1,55 +1,57 @@
-#include "Camera.h"
+ï»¿#include "Camera.h"
 
 #include "../../DirectX/Heap.h"
 
 #include "../../Input/input.h"
 
-constexpr float limit = DirectX::XMConvertToRadians(70.0f);
+// ã‚«ãƒ¡ãƒ©ã®è§’åº¦ä¸Šé™
+constexpr float LIMIT = DirectX::XMConvertToRadians(70.0f);
 
-//ƒJƒƒ‰ì¬
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚«ãƒ¡ãƒ©ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">>DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>ä½œæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Camera::Create(const DXGIDevice& dxgiDevice) noexcept {
-	//’è”ƒoƒbƒtƒ@[ì¬
+	//å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
 	if (!constant.CreateConstance(dxgiDevice, sizeof(CameraData))) {
-		assert(false && "’è”ƒoƒbƒtƒ@[ì¬_¸”s");
+		assert(false && "å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//À•W“™‚Ìİ’è
-//ƒ^[ƒQƒbƒg‚Æ‚Ì‹——£
+/// <summary>
+/// åº§æ¨™ç­‰ã®è¨­å®š
+/// </summary>
+/// <param name="r">ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ã®è·é›¢</param>
+/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å‚ç…§</param>
 void Camera::Set(const float r, const Window& window) noexcept {
 	radius = r;
 	const auto size = window.GetSize();
 
 	proj = DirectX::XMMatrixPerspectiveFovLH(
-		DirectX::XM_PIDIV4,			// ‹–ìŠp
-		static_cast<float>(size.first) / static_cast<float>(size.second),   // ƒAƒXƒyƒNƒg”ä
-		1.0f,						// ƒjƒAƒNƒŠƒbƒv
-		50.0f						// ƒtƒ@[ƒNƒŠƒbƒv
+		DirectX::XM_PIDIV4,			// è¦–é‡è§’
+		static_cast<float>(size.first) / static_cast<float>(size.second),   // ã‚¢ã‚¹ãƒšã‚¯ãƒˆæ¯”
+		1.0f,						// ãƒ‹ã‚¢ã‚¯ãƒªãƒƒãƒ—
+		50.0f						// ãƒ•ã‚¡ãƒ¼ã‚¯ãƒªãƒƒãƒ—
 	);
 }
 
-
-//XV
-//ƒvƒŒƒCƒ„[‚ÌˆÊ’u
-void Camera::Update(const DirectX::XMFLOAT3 playerPos) noexcept {
+/// <summary>
+/// æ›´æ–°
+/// </summary>
+/// <param name="targetPos">æ³¨ç›®ç‚¹</param>
+void Camera::Update(const DirectX::XMFLOAT3 targetPos) noexcept {
 	
-	//focus = playerPos;
-
-
-	/*
-	
-	*/
 	auto move = Input::Ins().GetMouseMove();
 	yaw += move.at(0) * 0.01f;
 	pitch += move.at(1) * -0.01f;
 
-	if (pitch > limit) pitch = limit;
-	if (pitch < -limit) pitch = -limit;
+	if (pitch > LIMIT) pitch = LIMIT;
+	if (pitch < -LIMIT) pitch = -LIMIT;
 
-	DirectX::XMVECTOR target = DirectX::XMLoadFloat3(&playerPos);
+	DirectX::XMVECTOR target = DirectX::XMLoadFloat3(&targetPos);
 
 	DirectX::XMFLOAT3 t = { 0, 10, 0 };
 	target = DirectX::XMLoadFloat3(&t);
@@ -58,6 +60,14 @@ void Camera::Update(const DirectX::XMFLOAT3 playerPos) noexcept {
 	auto sinPitch = sinf(pitch);
 	auto cosYaw = cosf(yaw);
 	auto sinYaw = sinf(yaw);
+
+
+	if (Input::Ins().PressKey('E')) {
+		radius -= 0.1f;
+	}	
+	if (Input::Ins().PressKey('Q')) {
+		radius += 0.1f;
+	}
 
 	DirectX::XMVECTOR cameraOffset = DirectX::XMVectorSet(
 		radius * cosPitch * sinYaw,	//X
@@ -69,9 +79,7 @@ void Camera::Update(const DirectX::XMFLOAT3 playerPos) noexcept {
 	DirectX::XMVECTOR pos = DirectX::XMVectorAdd(target, cameraOffset);
 	DirectX::XMVECTOR up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
-	pos = { 0,10,20 };
-
-	//ƒrƒ…[‚ÌŒvZ
+	//ãƒ“ãƒ¥ãƒ¼ã®è¨ˆç®—
 	view = DirectX::XMMatrixLookAtLH(
 		pos,
 		target,
@@ -79,8 +87,11 @@ void Camera::Update(const DirectX::XMFLOAT3 playerPos) noexcept {
 		);
 }
 
-//ƒ}ƒbƒv
-//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒŠƒXƒgQÆ
+/// <summary>
+/// æƒ…å ±æ›´æ–°
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 void Camera::Map(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept {
 	constant.UpdateConst(CameraData{ DirectX::XMMatrixTranspose(view), DirectX::XMMatrixTranspose(proj) });
 
@@ -90,7 +101,10 @@ void Camera::Map(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept
 	list.Get()->SetGraphicsRootConstantBufferView(0, constant.constBuffer->GetGPUVirtualAddress());
 }
 
-//ƒq[ƒv”Ô†æ“¾
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ç•ªå·å–å¾—
+/// </summary>
+/// <returns>ä½¿ç”¨ã—ã¦ã„ã‚‹ãƒ’ãƒ¼ãƒ—ç•ªå·</returns>
 [[nodiscard]] UINT Camera::GetNum() const noexcept {
 	return constant.GetNum();
 }

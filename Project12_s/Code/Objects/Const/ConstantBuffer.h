@@ -1,48 +1,59 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../../DirectX/Heap.h"
 #include <DirectXMath.h>
 
 #include <cassert>
 
-//ƒJƒƒ‰
+//ã‚«ãƒ¡ãƒ©ãƒ‡ãƒ¼ã‚¿
 struct CameraData {
 	DirectX::XMMATRIX dView;
 	DirectX::XMMATRIX dProjection;
 };
 
-//ƒIƒuƒWƒFƒNƒg
+//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãƒ‡ãƒ¼ã‚¿
 struct ObjectData
 {
 	DirectX::XMMATRIX dWorld;
 };
 
-//’è”ƒoƒbƒtƒ@[ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
+/// <typeparam name="T">ãƒ‡ãƒ¼ã‚¿ã®å‹</typeparam>
 template <class T>
 struct ConstantBuffer final{
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	ConstantBuffer() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~ConstantBuffer() = default;
 
-	Microsoft::WRL::ComPtr<ID3D12Resource> constBuffer{};	//’è”ƒoƒbƒtƒ@[
-	UINT heapNum{};	//ƒq[ƒv”Ô†
+	Microsoft::WRL::ComPtr<ID3D12Resource> constBuffer{};	//å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼
+	UINT heapNum{};	//ãƒ’ãƒ¼ãƒ—ç•ªå·
 
-	T* pMapData{};	//ƒ}ƒbƒv
+	T* pMapData{};	//ãƒãƒƒãƒ—æƒ…å ±
 
-
-	//’è”ƒoƒbƒtƒ@[ì¬
-	//DXGIƒfƒoƒCƒXQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="dataSize">ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚º</param>
+	/// <returns>ä½œæˆæˆåŠŸæ™‚ ? true : false </returns>
 	[[nodiscard]] bool CreateConstance(const DXGIDevice& dxgiDevice, UINT dataSize) noexcept {
-		//ƒTƒCƒY‚ğƒAƒ‰ƒCƒƒ“ƒg
+		//ã‚µã‚¤ã‚ºã‚’ã‚¢ãƒ©ã‚¤ãƒ¡ãƒ³ãƒˆ
 		const auto size = (dataSize + 255) & ~255;
-		//ƒq[ƒvİ’è
+		//ãƒ’ãƒ¼ãƒ—è¨­å®š
 		D3D12_HEAP_PROPERTIES hProp{};
 		hProp.Type = D3D12_HEAP_TYPE_UPLOAD;
 		hProp.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_UNKNOWN;
 		hProp.MemoryPoolPreference = D3D12_MEMORY_POOL_UNKNOWN;
 		hProp.CreationNodeMask = 0;
 		hProp.VisibleNodeMask = 0;
-		//ƒŠƒ\[ƒXİ’è
+		//ãƒªã‚½ãƒ¼ã‚¹è¨­å®š
 		D3D12_RESOURCE_DESC rDesc{};
 		rDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
 		rDesc.Width = size;
@@ -53,24 +64,24 @@ struct ConstantBuffer final{
 		rDesc.SampleDesc = { 1, 0 };
 		rDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 		rDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
-		//ƒoƒbƒtƒ@[ì¬
+		//ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
 		if (FAILED(dxgiDevice.GetDevice()->CreateCommittedResource(&hProp, D3D12_HEAP_FLAG_NONE, &rDesc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&constBuffer)))) {
-			assert(false && "’è”ƒoƒbƒtƒ@[ì¬_¸”s");
+			assert(false && "å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 			return false;
 		}
 		if (FAILED(constBuffer->Map(0, nullptr, reinterpret_cast<void**>(&pMapData)))) {
-			assert(false && "’è”ƒoƒbƒtƒ@[ƒ}ƒbƒv_¸”s");
+			assert(false && "å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒãƒƒãƒ—_å¤±æ•—");
 			return false;
 		}
 
-		// ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@ƒrƒ…[‚Ìİ’è
+		// ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®è¨­å®š
 		D3D12_CONSTANT_BUFFER_VIEW_DESC cbvDesc{};
 		cbvDesc.BufferLocation = constBuffer->GetGPUVirtualAddress();
 		cbvDesc.SizeInBytes = size;
-		//ƒq[ƒv‚Æ•R‚Ã‚¯
+		//ãƒ’ãƒ¼ãƒ—ã¨ç´ã¥ã‘
 		const auto heapNumOp = HeapManager::Ins().GetNum(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 		if (!heapNumOp.has_value()) {
-			assert(false && "CSUƒq[ƒvŠm•Û_¸”s");
+			assert(false && "CSUãƒ’ãƒ¼ãƒ—ç¢ºä¿_å¤±æ•—");
 			return false;
 		}
 		heapNum = heapNumOp.value();
@@ -81,16 +92,21 @@ struct ConstantBuffer final{
 		return true;
 	}
 
-	//ƒ}ƒbƒv
-	//XVƒf[ƒ^
+	/// <summary>
+	/// æƒ…å ±ã®æ›´æ–°
+	/// </summary>
+	/// <typeparam name="T">ãƒ‡ãƒ¼ã‚¿ã®å‹</typeparam>
+	/// <param name="data">æ›´æ–°ãƒ‡ãƒ¼ã‚¿</param>
 	template <class T>
 	void UpdateConst(const T& data) noexcept {
 		if (pMapData)
 			*pMapData = data;
 	}
 
-	//ƒq[ƒv”Ô†æ“¾
-	//ƒq[ƒv”Ô†
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ç•ªå·å–å¾—
+	/// </summary>
+	/// <returns>ãƒ’ãƒ¼ãƒ—ç•ªå·</returns>
 	[[nodiscard]] UINT GetNum() const noexcept {
 		return heapNum;
 	}

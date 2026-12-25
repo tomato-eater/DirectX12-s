@@ -1,42 +1,53 @@
-#include "Input.h"
+ï»¿#include "Input.h"
 #include <string>
 
-//“ü—Íî•ñXV
+/// <summary>
+/// å…¥åŠ›æƒ…å ±æ›´æ–°
+/// </summary>
 void Input::Update() noexcept {
 	std::memcpy(prevState.data(), state.data(), state.size());
 	mouse = {};
 }
 
-//“ü—Íó‘ÔXV
-//ƒL[î•ñ
+/// <summary>
+/// å…¥åŠ›çŠ¶æ…‹æ›´æ–°
+/// </summary>
+/// <param name="pState">ã‚­ãƒ¼æƒ…å ±</param>
 void Input::UpdateState(void* pState) noexcept {
 	std::memcpy(state.data(), pState, state.size());
 }
 
-//“ü—Íî•ñæ“¾
-//æ“¾‚µ‚½‚¢î•ñ
-//‰Ÿ‚³‚ê‚Ä‚¢‚é‚È‚çAtrue
+/// <summary>
+/// å…¥åŠ›æƒ…å ±å–å¾—
+/// </summary>
+/// <param name="key">å–å¾—ã—ãŸã„æƒ…å ±</param>
+/// <returns>æŠ¼ã•ã‚Œã¦ã„ã‚‹ ? true : false </returns>
 [[nodiscard]] bool Input::PressKey(const uint16_t key) const noexcept {
 	return (state[key] & 0x80);
 }
 
-//“ü—Íî•ñæ“¾
-//æ“¾‚µ‚½‚¢î•ñ
-//‰Ÿ‚³‚ê‚½‚çAtrue
+/// <summary>
+/// å…¥åŠ›æƒ…å ±å–å¾—
+/// </summary>
+/// <param name="key">å–å¾—ã—ãŸã„æƒ…å ±</param>
+/// <returns>æŠ¼ã•ã‚ŒãŸ ? true : false </returns>
 [[nodiscard]] bool Input::TriggerKey(const uint16_t key) const noexcept {
 	return ((state[key] & 0x80) && !(prevState[key] & 0x80));
 }
 
-
-
-//ƒ}ƒEƒX‚ÌˆÚ“®—Êæ“¾
-//ƒ}ƒEƒX‚ÌˆÚ“®—Ê
+/// <summary>
+///ã€€ãƒã‚¦ã‚¹ç§»å‹•é‡ç™»éŒ²
+/// </summary>
+/// <param name="x">ãƒã‚¦ã‚¹ç§»å‹•é‡ X</param>
+/// <param name="y">ãƒã‚¦ã‚¹ç§»å‹•é‡ Y</param>
 void Input::UpdateMouse(float x, float y) noexcept {
 	mouse = { x,y };
 }
 
-//ƒ}ƒEƒXˆÚ“®—Êæ“¾
-//ƒ}ƒEƒXˆÚ“®—Ê
+/// <summary>
+/// ãƒã‚¦ã‚¹ç§»å‹•é‡å–å¾—
+/// </summary>
+/// <returns>ãƒã‚¦ã‚¹ç§»å‹•é‡</returns>
 std::array<float, 2> Input::GetMouseMove() noexcept {
 	return mouse;
 }

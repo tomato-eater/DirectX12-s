@@ -193,9 +193,15 @@
     <FxCompile Include="Code\Shader\HLSL\PolyShader.hlsl">
       <Filter>HLSL</Filter>
     </FxCompile>
-    <FxCompile Include="Code\Shader\HLSL\BasicShader.hlsl">
-      <Filter>HLSL</Filter>
-    </FxCompile>
     <FxCompile Include="Code\Shader\HLSL\GlbShader.hlsl" />
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="Code\Shader\HLSL\BasicShader.hlsl">
+      <Filter>HLSL</Filter>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Assets\Model\sssssssssss.glb" />
+    <None Include="Assets\Model\Chocobo001_11k.glb" />
   </ItemGroup>
 </Project>

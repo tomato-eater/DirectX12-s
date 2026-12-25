@@ -49,7 +49,7 @@ float4 ps(Output input) : SV_TARGET
     float3 N = normalize(input.normal);
     
     // ライトの向き（例：右上奥から手前へ照らす光）※正規化しておく
-    float3 lightDir = normalize(float3(0.5f, 1.0f, -0.5f));
+    float3 lightDir = normalize(float3(-0.5f, 1.0f, 0.5f));
     
     // 光の当たり具合を計算（0.0 ～ 1.0）
     float diffuse = saturate(dot(N, lightDir));

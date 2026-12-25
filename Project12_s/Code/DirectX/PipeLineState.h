@@ -1,25 +1,41 @@
-#pragma once
+ï»¿#pragma once
 
 #include "DXGIDevice.h"
 #include "../Shader/Shader.h"
 #include "../Objects/Layout.h"
 #include "RootSignature.h"
 
-//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class PipeLineState {
-	Microsoft::WRL::ComPtr<ID3D12PipelineState> pipeLineState{};	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+	Microsoft::WRL::ComPtr<ID3D12PipelineState> pipeLineState{};	//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	PipeLineState() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~PipeLineState() = default;
 
-	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬
-	//’¸“_ƒVƒF[ƒ_[QÆ@ƒsƒNƒZƒ‹ƒVƒF[ƒ_[QÆ@ƒCƒ“ƒvƒbƒgƒŒƒCƒAƒEƒg@DXGIƒfƒoƒCƒXQÆ@ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[QÆ@ƒuƒŒƒ“ƒhƒ^ƒCƒv@[“xİ’è
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ
+	/// </summary>
+	/// <param name="shader">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼å‚ç…§</param>
+	/// <param name="input">ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="rootSig">ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼å‚ç…§</param>
+	/// <param name="type">ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¿ã‚¤ãƒ—</param>
+	/// <param name="depth">æ·±åº¦è¨­å®š</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const Shader& shader, const Element input, const DXGIDevice& dxgiDevice, const RootSignature& rootSig, const int type, const bool depth) noexcept;
 
-	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìæ“¾
-	//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®å–å¾—
+	/// </summary>
+	/// <returns>ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12PipelineState* Get() const noexcept;
 };
-

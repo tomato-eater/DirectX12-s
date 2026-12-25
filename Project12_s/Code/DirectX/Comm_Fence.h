@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <array>
 
@@ -6,60 +6,88 @@
 #include "Fence.h"
 #include "SwapChain.h"
 
-//�R�}���h_�L���[_�A���P�[�^�[_���X�g �t�F���X�Ǘ��N���X
+/// <summary>
+/// コマンド_キュー_アロケーター_リスト フェンス管理クラス
+/// </summary>
 class Comm_Fence final {
-	static constexpr uint8_t bufferCount = 2;				//�o�b�t�@�[��
-	CommandQueue queue{};									//�R�}���h�L���[�Ǘ��C���X�^���X
-	std::array<CommandAllocator, bufferCount> allocators{};	//�R�}���h�A���P�[�^�[�Ǘ��C���X�^���X(����)
-	CommandList list{};										//�R�}���h���X�g�Ǘ��C���X�^���X
+	static constexpr uint8_t bufferCount = 2;				//バッファー数
+	CommandQueue queue{};									//コマンドキュー管理インスタンス
+	std::array<CommandAllocator, bufferCount> allocators{};	//コマンドアロケーター管理インスタンス(複数)
+	CommandList list{};										//コマンドリスト管理インスタンス
 
-	Fence fence{};								//�t�F���X�Ǘ��C���X�^���X
-	std::array<uint64_t, bufferCount> values{};	//�t�F���X�l
-	uint64_t next = 1;							//���̃t�F���X�l
+	Fence fence{};								//フェンス管理インスタンス
+	std::array<uint64_t, bufferCount> values{};	//フェンス値
+	uint64_t next = 1;							//次のフェンス値
 
 public:
+	/// <summary>
+	/// コンストラクタ
+	/// </summary>
 	Comm_Fence() = default;
+	/// <summary>
+	/// デストラクタ
+	/// </summary>
 	~Comm_Fence() = default;
 
-	//�R�}���h_�L���[_�A���P�[�^�[_���X�g �t�F���X�쐬
-	//DXGI�f�o�C�X�̎Q�Ɓ@���X�g�̑���
-	//�S�č쐬�����ŁAtrue
+	/// <summary>
+	/// コマンド_キュー_アロケーター_リスト フェンス作成
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIデバイスの参照</param>
+	/// <param name="type">リストの属性</param>
+	/// <returns>全て作成成功 ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice, const D3D12_COMMAND_LIST_TYPE type) noexcept;
 
-	//�o�b�t�@�[���擾
-	//�o�b�t�@�[��
+	/// <summary>
+	/// バッファー数取得
+	/// </summary>
+	/// <returns>バッファー数</returns>
 	[[nodiscard]] uint8_t GetBuffCount() const noexcept;
 
-	//�L���[�̎擾
-	//�L���[�̃C���X�^���X
+	/// <summary>
+	/// コマンドキューの取得
+	/// </summary>
+	/// <returns>コマンドキューのインスタンス</returns>
 	[[nodiscard]] CommandQueue Queue() const noexcept;
 
-	//�A���P�[�^�[�̎擾
-	//�A���P�[�^�[�C���f�b�N�X
-	//�A���P�[�^�[�̃C���X�^���X
+	/// <summary>
+	/// コマンドアロケーターの取得
+	/// </summary>
+	/// <param name="index">アロケーターインデックス</param>
+	/// <returns>コマンドアロケーターのインスタンス</returns>
 	[[nodiscard]] CommandAllocator Allocator(uint8_t index) const noexcept;
 
-	//���X�g�̎擾
-	//���X�g�̃C���X�^���X
+	/// <summary>
+	/// コマンドコマンドリストの取得
+	/// </summary>
+	/// <returns>コマンドコマンドリストのインスタンス</returns>
 	[[nodiscard]] CommandList List() const noexcept;
 
-	//�t�F���X�ҋ@
+	/// <summary>
+	/// フェンス待機
+	/// </summary>
 	void WaitFence() noexcept;
 
-	//�t�F���X�̊m�F�@�A���P�[�^�[�ƃ��X�g�̃��Z�b�g
-	//�A���P�[�^�[�C���f�b�N�X
+	/// <summary>
+	/// フェンスの確認　コマンドアロケーターとコマンドリストのリセット
+	/// </summary>
+	/// <param name="index">コマンドアロケーターインデックス</param>
 	void Reset(uint8_t index) noexcept;
 
-	//�r���[�|�[�g_�V�U�[��`�̐ݒ�
-	//�c���T�C�Y
+	/// <summary>
+	/// ビューポート_シザー矩形の設定
+	/// </summary>
+	/// <param name="size">縦横サイズ</param>
 	void ViewportRect(const std::pair<uint16_t, uint16_t> size) noexcept;
 
-	//�R�}���h���X�g���@���X�g���L���[�ɑ��M
-	//�X���b�v�`�F�C���Q�Ɓ@�o�b�N�o�b�t�@�[�C���f�b�N�X
+	/// <summary>
+	/// コマンドリスト閉鎖　リストをキューに送信
+	/// </summary>
 	void Execute() noexcept;
 
-	//�v���[���g�@�t�F���X�X�V
-	//�X���b�v�`�F�C���Q�Ɓ@�o�b�N�o�b�t�@�[�C���f�b�N�X
+	/// <summary>
+	/// プレゼント　フェンス更新
+	/// </summary>
+	/// <param name="swapChain">スワップチェイン参照</param>
+	/// <param name="backBuffIdx">バックバッファーインデックス</param>
 	void Present(const SwapChain& swapChain, const uint8_t backBuffIdx) noexcept;
 };
-

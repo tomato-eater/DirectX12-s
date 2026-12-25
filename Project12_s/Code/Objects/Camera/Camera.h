@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../Const/ConstantBuffer.h"
 #include "../../Window/Window.h"
@@ -6,38 +6,59 @@
 #include "../../DirectX/DXGIDevice.h"
 #include "../../DirectX/CommandList.h"
 
-//ƒJƒƒ‰ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ã‚«ãƒ¡ãƒ©ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class Camera final {
-	ConstantBuffer<CameraData> constant{};	//’è”ƒoƒbƒtƒ@[ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
+	ConstantBuffer<CameraData> constant{};	//å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	DirectX::XMMATRIX view{};	//ƒrƒ…[s—ñ
-	DirectX::XMMATRIX proj{};	//Ë‰es—ñ
+	DirectX::XMMATRIX view{};	//ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
+	DirectX::XMMATRIX proj{};	//å°„å½±è¡Œåˆ—
 
-	float yaw{};	//¶‰E
-	float pitch{};	//ã‰º
-	float radius{};	//‹——£
+	float yaw{};	//å·¦å³
+	float pitch{};	//ä¸Šä¸‹
+	float radius{};	//è·é›¢
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	Camera() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~Camera() = default;
 
-	//ƒJƒƒ‰ì¬
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ã‚«ãƒ¡ãƒ©ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">>DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice) noexcept;
-
-	//À•W“™‚Ìİ’è
-	//ƒ^[ƒQƒbƒg‚Æ‚Ì‹——£
+	
+	/// <summary>
+	/// åº§æ¨™ç­‰ã®è¨­å®š
+	/// </summary>
+	/// <param name="r">ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ã®è·é›¢</param>
+	/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å‚ç…§</param>
 	void Set(const float r, const Window& window) noexcept;
 
-	//XV
-	//ƒvƒŒƒCƒ„[‚ÌˆÊ’u
-	void Update(const DirectX::XMFLOAT3 playerPos) noexcept;
+	/// <summary>
+	/// æ›´æ–°
+	/// </summary>
+	/// <param name="targetPos">æ³¨ç›®ç‚¹</param>
+	void Update(const DirectX::XMFLOAT3 targetPos) noexcept;
 
-	//ƒ}ƒbƒv
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒŠƒXƒgQÆ
+	/// <summary>
+	/// æƒ…å ±æ›´æ–°
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 	void Map(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept;
 
-	//ƒq[ƒv”Ô†æ“¾
+	/// <summary>
+	/// ãƒ’ãƒ¼ãƒ—ç•ªå·å–å¾—
+	/// </summary>
+	/// <returns>ä½¿ç”¨ã—ã¦ã„ã‚‹ãƒ’ãƒ¼ãƒ—ç•ªå·</returns>
 	[[nodiscard]] UINT GetNum() const noexcept;
 };
-

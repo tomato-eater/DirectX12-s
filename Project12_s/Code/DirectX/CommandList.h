@@ -1,25 +1,43 @@
-#pragma once
+ï»¿#pragma once
 
 #include "CommandAllocator.h"
 
-//ƒRƒ}ƒ“ƒhƒŠƒXƒgŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class CommandList final {
-	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList{};	//ƒRƒ}ƒ“ƒhƒŠƒXƒg
+	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList{};	//ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	CommandList() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~CommandList() = default;
 
-	//ƒŠƒXƒgì¬
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[QÆ@İ’è‚µ‚½‚¢‘®«
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="allocator">ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼å‚ç…§</param>
+	/// <param name="type">è¨­å®šã—ãŸã„å±æ€§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice, const CommandAllocator& allocator, const D3D12_COMMAND_LIST_TYPE type) noexcept;
 
-	//ƒŠƒXƒg‚Ìæ“¾
-	//ƒŠƒXƒg‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®å–å¾—
+	/// </summary>
+	/// <returns>ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12GraphicsCommandList* Get() const noexcept;
 
-	//ƒŠƒ\[ƒXƒoƒŠƒA•ÏX
+	/// <summary>
+	/// ãƒªã‚½ãƒ¼ã‚¹ãƒãƒªã‚¢å¤‰æ›´
+	/// </summary>
+	/// <param name="resource">ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+	/// <param name="before">å¤‰æ›´å‰ã®è¨­å®š</param>
+	/// <param name="after">å¤‰æ›´å¾Œã®è¨­å®š</param>
 	void ResourceBarrier(const Microsoft::WRL::ComPtr<ID3D12Resource> resource, const D3D12_RESOURCE_STATES before, const D3D12_RESOURCE_STATES after) noexcept;
 };
-

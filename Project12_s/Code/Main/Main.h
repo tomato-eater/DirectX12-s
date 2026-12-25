@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "../Window/Window.h"
 
@@ -17,33 +17,46 @@
 
 #include "../Objects/Model/GlbModel.h"
 
-//ƒƒCƒ“ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ãƒ¡ã‚¤ãƒ³ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class Main final {
-	Window window{};				//ƒEƒBƒ“ƒhƒEŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
-	DXGIDevice dxgiDevice{};		//DXGI_ƒtƒ@ƒNƒgƒŠ[_ƒAƒ_ƒvƒ^[‚ÆD3D12ƒfƒoƒCƒXŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
-	Comm_Fence comm_fence{};		//ƒRƒ}ƒ“ƒh_ƒLƒ…[_ƒAƒƒP[ƒ^[ ƒŠƒXƒg_ƒCƒxƒ“ƒgŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
-	Swap_Target swap_target{};		////ƒXƒƒbƒvƒ`ƒFƒCƒ“_ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
+	Window window{};				//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	DXGIDevice dxgiDevice{};		//DXGI_ãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼_ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã¨D3D12ãƒ‡ãƒã‚¤ã‚¹ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	Comm_Fence comm_fence{};		//ã‚³ãƒãƒ³ãƒ‰_ã‚­ãƒ¥ãƒ¼_ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ ãƒªã‚¹ãƒˆ_ã‚¤ãƒ™ãƒ³ãƒˆç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	Swap_Target swap_target{};		////ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³_ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	Shader shader{};				//VS_PS—pƒVƒF[ƒ_[ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
-	RootSignature rootSig{};		//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
-	PipeLineState pipeLine{};		//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
-	DepthBuffer depthBuffer{};		//[“xƒoƒbƒtƒ@[ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
+	Shader shader{};				//VS_PSç”¨ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	RootSignature rootSig{};		//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	PipeLineState pipeLine{};		//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	DepthBuffer depthBuffer{};		//æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	Camera camera{};
-	GameObject object{};
+	Camera camera{};				//ã‚«ãƒ¡ãƒ©ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	GameObject object{};			//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	Polygon2D poly{};				//2Dƒ|ƒŠƒSƒ“ŠÇ—ƒCƒ“ƒXƒ^ƒ“ƒX
+	Polygon2D poly{};				//2Dãƒãƒªã‚´ãƒ³ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	GlbModel glbModel{};
+	GlbModel glbModel{};			//glbãƒ¢ãƒ‡ãƒ«ç®¡ç†ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	Main() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~Main() = default;
 
-	//‰Šú‰»
-	[[nodiscard]] bool Initialize(const HINSTANCE hInstance) noexcept;
+	/// <summary>
+	/// åˆæœŸåŒ–
+	/// </summary>
+	/// <param name="hInstance">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</param>
+	/// <returns>åˆæœŸåŒ–æˆåŠŸ ? true : false</returns>
+	[[nodiscard]] bool Initialize(const HINSTANCE hInstance);
 
-	//ƒ‹[ƒv	
+	/// <summary>
+	/// ãƒ«ãƒ¼ãƒ—å‡¦ç†
+	/// </summary>
 	void Loop() noexcept;
 };
-

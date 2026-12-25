@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <wrl/client.h>
 #include <d3d12.h>
@@ -6,23 +6,35 @@
 #include "../Window/Window.h"
 #include "DXGIDevice.h"
 
-//[“xƒoƒbƒtƒ@[ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class DepthBuffer final {
-	Microsoft::WRL::ComPtr<ID3D12Resource> buffer{};	//ƒfƒvƒXƒoƒbƒtƒ@\
-	UINT heapNum{};		//ƒq[ƒv”Ô†
-	D3D12_CPU_DESCRIPTOR_HANDLE handle{};	//ƒnƒ“ƒhƒ‹
+	Microsoft::WRL::ComPtr<ID3D12Resource> buffer{};	//ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡â€•
+	UINT heapNum{};		//ãƒ’ãƒ¼ãƒ—ç•ªå·
+	D3D12_CPU_DESCRIPTOR_HANDLE handle{};	//ãƒãƒ³ãƒ‰ãƒ«
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	DepthBuffer() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~DepthBuffer() = default;
 
-	//[“xƒoƒbƒtƒ@[ì¬
-	//ƒEƒBƒ“ƒhƒEQÆ@DXGIƒfƒoƒCƒXQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// æ·±åº¦ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å‚ç…§</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const Window& window, const DXGIDevice& dxgiDevice) noexcept;
 
-	//[“xƒnƒ“ƒhƒ‹‚Ìæ“¾
-	//[“xƒnƒ“ƒhƒ‹
+	/// <summary>
+	/// æ·±åº¦ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
+	/// </summary>
+	/// <returns>æ·±åº¦ãƒãƒ³ãƒ‰ãƒ«</returns>
 	[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetHandle() const noexcept;
 };
-

@@ -1,25 +1,25 @@
-#pragma once
+ï»¿#pragma once
 
 #include "DXGIDevice.h"
 
-//“ñŸŒ³ƒIƒuƒWƒFƒNƒgİ’è
+//äºŒæ¬¡å…ƒã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆè¨­å®š
 struct Poly2D {
-	D3D12_DESCRIPTOR_RANGE r{};		//ƒfƒBƒXƒNƒŠƒvƒ^ƒe[ƒuƒ‹
-	D3D12_ROOT_PARAMETER rParameter{};	//ƒ‹[ƒgƒpƒ‰ƒ[ƒ^[
-	D3D12_STATIC_SAMPLER_DESC sDesc{};	//ƒTƒ“ƒvƒ‰[‚Ìİ’è
-	D3D12_ROOT_SIGNATURE_DESC rDesc{};	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è
+	D3D12_DESCRIPTOR_RANGE r{};		//ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ†ãƒ¼ãƒ–ãƒ«
+	D3D12_ROOT_PARAMETER rParameter{};	//ãƒ«ãƒ¼ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
+	D3D12_STATIC_SAMPLER_DESC sDesc{};	//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã®è¨­å®š
+	D3D12_ROOT_SIGNATURE_DESC rDesc{};	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š
 	Poly2D() {
-		//ƒfƒBƒXƒNƒŠƒvƒ^ƒe[ƒuƒ‹
+		//ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ†ãƒ¼ãƒ–ãƒ«
 		r.RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
 		r.NumDescriptors = 1;
 		r.BaseShaderRegister = 0;
 		r.RegisterSpace = 0;
 		r.OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
-		//ƒ‹[ƒgƒpƒ‰ƒ[ƒ^[
+		//ãƒ«ãƒ¼ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
 		rParameter.ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
 		rParameter.DescriptorTable = { 1, &r};
 		rParameter.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
-		//ƒTƒ“ƒvƒ‰[‚Ìİ’è
+		//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã®è¨­å®š
 		sDesc.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
 		sDesc.AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
 		sDesc.AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
@@ -33,7 +33,7 @@ struct Poly2D {
 		sDesc.ShaderRegister = 0;
 		sDesc.RegisterSpace = 0;
 		sDesc.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
-		//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è
+		//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š
 		rDesc.NumParameters = 1;
 		rDesc.pParameters = &rParameter;
 		rDesc.NumStaticSamplers = 1;
@@ -42,44 +42,44 @@ struct Poly2D {
 	}
 };
 
-//OŸŒ³ƒIƒuƒWƒFƒNƒgİ’è
+//ä¸‰æ¬¡å…ƒã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆè¨­å®š
 struct Model3D {
-	D3D12_DESCRIPTOR_RANGE r[2]{};		//ƒfƒBƒXƒNƒŠƒvƒ^ƒe[ƒuƒ‹
-	D3D12_ROOT_PARAMETER rParameter[3]{};	//ƒ‹[ƒgƒpƒ‰ƒ[ƒ^[
-	D3D12_STATIC_SAMPLER_DESC sDesc{};	//ƒTƒ“ƒvƒ‰[‚Ìİ’è
-	D3D12_ROOT_SIGNATURE_DESC rDesc{};	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è
+	D3D12_DESCRIPTOR_RANGE r[2]{};		//ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ†ãƒ¼ãƒ–ãƒ«
+	D3D12_ROOT_PARAMETER rParameter[3]{};	//ãƒ«ãƒ¼ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
+	D3D12_STATIC_SAMPLER_DESC sDesc{};	//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã®è¨­å®š
+	D3D12_ROOT_SIGNATURE_DESC rDesc{};	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š
 	Model3D() {
-		//ƒfƒBƒXƒNƒŠƒvƒ^ƒe[ƒuƒ‹@’è”		b1
+		//ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ†ãƒ¼ãƒ–ãƒ«ã€€å®šæ•°		b1
 		r[0].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_CBV;
 		r[0].NumDescriptors = 1;
-		r[0].BaseShaderRegister = 1;	//(?1)‚É‚È‚é
+		r[0].BaseShaderRegister = 1;	//(?1)ã«ãªã‚‹
 		r[0].RegisterSpace = 0;
 		r[0].OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
-		//ƒfƒBƒXƒNƒŠƒvƒ^ƒe[ƒuƒ‹@ƒeƒNƒXƒ`ƒƒ\	t0
+		//ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ†ãƒ¼ãƒ–ãƒ«ã€€ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•	t0
 		r[1].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
 		r[1].NumDescriptors = 1;
-		r[1].BaseShaderRegister = 0;	//(?0)‚É‚È‚é
+		r[1].BaseShaderRegister = 0;	//(?0)ã«ãªã‚‹
 		r[1].RegisterSpace = 0;
 		r[1].OffsetInDescriptorsFromTableStart = D3D12_DESCRIPTOR_RANGE_OFFSET_APPEND;
-		//ƒ‹[ƒgƒpƒ‰ƒ[ƒ^[		b0
+		//ãƒ«ãƒ¼ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼		b0
 		rParameter[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_CBV;
 		rParameter[0].Descriptor = { 0, 0 };
 		rParameter[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;
-		//ƒ‹[ƒgƒpƒ‰ƒ[ƒ^[
+		//ãƒ«ãƒ¼ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
 		rParameter[1].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
 		rParameter[1].DescriptorTable = { 1, &r[0] };
 		rParameter[1].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
-		//ƒ‹[ƒgƒpƒ‰ƒ[ƒ^[
+		//ãƒ«ãƒ¼ãƒˆãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
 		rParameter[2].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
 		rParameter[2].DescriptorTable = {1, &r[1]};
 		rParameter[2].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
-		//ƒTƒ“ƒvƒ‰[‚Ìİ’è		s0
+		//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã®è¨­å®š		s0
 		sDesc.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
 		sDesc.AddressU = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
 		sDesc.AddressV = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
 		sDesc.AddressW = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
 		sDesc.MipLODBias = 0;
-		sDesc.MaxAnisotropy = 1;	//Î‚ß‚©‚ç‚ÌƒeƒNƒXƒ`ƒƒ‚ğ‚«‚ê‚¢‚É•`‰æ‚·‚é‚©	1, 2, 4, 8, 16
+		sDesc.MaxAnisotropy = 1;	//æ–œã‚ã‹ã‚‰ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãã‚Œã„ã«æç”»ã™ã‚‹ã‹	1, 2, 4, 8, 16
 		sDesc.ComparisonFunc = D3D12_COMPARISON_FUNC_NEVER;
 		sDesc.BorderColor = D3D12_STATIC_BORDER_COLOR_TRANSPARENT_BLACK;
 		sDesc.MinLOD = 0.0f;
@@ -87,7 +87,7 @@ struct Model3D {
 		sDesc.ShaderRegister = 0;
 		sDesc.RegisterSpace = 0;
 		sDesc.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
-		//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è
+		//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š
 		rDesc.NumParameters = _countof(rParameter);
 		rDesc.pParameters = rParameter;
 		rDesc.NumStaticSamplers = 1;
@@ -96,29 +96,46 @@ struct Model3D {
 	}
 };
 
-//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class RootSignature final {
-	Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature{};	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[
+	Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature{};	//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼
 
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ì¬
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è@DXGIƒfƒoƒCƒXQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="rDesc">ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const D3D12_ROOT_SIGNATURE_DESC& rDesc, const DXGIDevice& dxgiDevice) noexcept;
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	RootSignature() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~RootSignature() = default;
 
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[ì¬
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìİ’è@DXGIƒfƒoƒCƒXQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <typeparam name="T"></typeparam>
+	/// <param name="temp">ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®è¨­å®š</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	template <class T>
 	[[nodiscard]] bool Create(T temp, const DXGIDevice& dxgiDevice) noexcept {
 		return Create(temp.rDesc, dxgiDevice);
 	}
 
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìæ“¾
-	//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ[‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®å–å¾—
+	/// </summary>
+	/// <returns>ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12RootSignature* Get() const noexcept;
 };
 

@@ -1,43 +1,52 @@
-#include "Heap.h"
+ï»¿#include "Heap.h"
 
 #include <cassert>
 
-//ƒq[ƒvì¬
-//ƒfƒoƒCƒX‚Ìƒ|ƒCƒ“ƒ^[@ƒq[ƒv‘®«@ƒq[ƒv”@ƒVƒF[ƒ_[‚©‚ç‚ÌQÆ‚ğ‰Â”\‚É‚·‚é‚©
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ã®ä½œæˆ
+/// </summary>
+/// <param name="device">ãƒ‡ãƒã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+/// <param name="type">ãƒ’ãƒ¼ãƒ—å±æ€§</param>
+/// <param name="num">ä½œæˆã™ã‚‹ãƒ’ãƒ¼ãƒ—æ•°</param>
+/// <param name="shaderVisible">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‹ã‚‰ã®å‚ç…§ã‚’å¯èƒ½ã«ã™ã‚‹ã‹</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool HeapManager::Heap::Set(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_TYPE type, const UINT num, const bool shaderVisible) noexcept {
-    //ƒfƒoƒCƒX‚ÌŠm”F
+    //ãƒ‡ãƒã‚¤ã‚¹ã®ç¢ºèª
     if (!device) {
-        assert(false && "D3D12ƒfƒoƒCƒXæ“¾_¸”s");
+        assert(false && "D3D12ãƒ‡ãƒã‚¤ã‚¹å–å¾—_å¤±æ•—");
         return false;
     }
-    //ƒq[ƒv‚Ìİ’è
+    //ãƒ’ãƒ¼ãƒ—ã®è¨­å®š
     D3D12_DESCRIPTOR_HEAP_DESC desc{};
     desc.Type = type;
     desc.NumDescriptors = num;
     desc.NodeMask = 0;
     desc.Flags = shaderVisible ? D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE : D3D12_DESCRIPTOR_HEAP_FLAG_NONE;
-    //ƒq[ƒvì¬
+    //ãƒ’ãƒ¼ãƒ—ä½œæˆ
     if (FAILED(device->CreateDescriptorHeap(&desc, IID_PPV_ARGS(&heap)))) {
-        assert(false && "ƒq[ƒvì¬_¸”s");
+        assert(false && "ãƒ’ãƒ¼ãƒ—ä½œæˆ_å¤±æ•—");
         return false;
     }
     free.resize(num, true);
     return true;
 }
 
-//ƒq[ƒv‚Ìæ“¾
-//ƒq[ƒv‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ã®å–å¾—
+/// </summary>
+/// <returns>ãƒ’ãƒ¼ãƒ—ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 [[nodiscard]] ID3D12DescriptorHeap* HeapManager::Heap::GetHeap() const noexcept {
     if (!heap) {
-        assert("ƒq[ƒv”z•z_¸”s");
+        assert("ãƒ’ãƒ¼ãƒ—é…å¸ƒ_å¤±æ•—");
         return nullptr;
     }
     return heap.Get();
 }
 
-//‹ó‚«‚ª‚ ‚éƒq[ƒv”Ô†‚ğæ“¾
-//ƒq[ƒv”Ô†
+/// <summary>
+/// ç©ºããŒã‚ã‚‹ãƒ’ãƒ¼ãƒ—ç•ªå·ã‚’å–å¾—
+/// </summary>
+/// <returns>ãƒ’ãƒ¼ãƒ—ã®ç•ªå·</returns>
 [[nodiscard]] std::optional<UINT> HeapManager::Heap::GetNum() noexcept {
     for (int i = 0; i < free.size(); i++) {
         if (free.at(i)) {
@@ -45,95 +54,114 @@
             return i;
         }
     }
-    assert(false && "ƒq[ƒv”_’´‰ß");
+    assert(false && "ãƒ’ãƒ¼ãƒ—æ•°_è¶…é");
     return std::nullopt;
 }
 
-//ƒq[ƒv‚ğ‰ğ•ú
-//‰ğ•ú‚µ‚½‚¢”Ô†
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ã®è§£æ”¾
+/// </summary>
+/// <param name="num">è§£æ”¾ã—ãŸã„ãƒ’ãƒ¼ãƒ—ã®ç•ªå·</param>
 void HeapManager::Heap::Release(UINT num) noexcept {
     if (num < 0 || free.size() <= num) {
-        assert(false && "‰ğ•ú‚µ‚æ‚¤‚Æ‚µ‚½‚ªƒq[ƒv”ÍˆÍŠO");
+        assert(false && "è§£æ”¾ã—ã‚ˆã†ã¨ã—ãŸãŒãƒ’ãƒ¼ãƒ—ç¯„å›²å¤–");
         return;
     }
     free.at(num) = true;
 }
 
 
-//ƒq[ƒvì¬
-//ƒfƒoƒCƒX‚Ìƒ|ƒCƒ“ƒ^[@ƒq[ƒv‘®«@ƒq[ƒv”@ƒVƒF[ƒ_[‚©‚ç‚ÌQÆ‚ğ‰Â”\‚É‚·‚é‚©
-//ì¬¬Œ÷Atrue
+
+
+
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ä½œæˆ
+/// </summary>
+/// <param name="device">ãƒ‡ãƒã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+/// <param name="type">ãƒ’ãƒ¼ãƒ—å±æ€§</param>
+/// <param name="num">ä½œæˆã™ã‚‹ãƒ’ãƒ¼ãƒ—æ•°</param>
+/// <param name="shaderVisible">ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‹ã‚‰ã®å‚ç…§ã‚’å¯èƒ½ã«ã™ã‚‹ã‹</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool HeapManager::Set(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_TYPE type, const UINT num, const bool shaderVisible) noexcept {
-    //ì¬Ï‚©Šm”F
+    //ä½œæˆæ¸ˆã‹ç¢ºèª
     if (map.find(type) != map.end()) {
-        assert(false && "‚±‚ÌƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚Íì¬Ï");
+        assert(false && "ã“ã®ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã¯ä½œæˆæ¸ˆ");
         return false;
     }
-    //ì¬
+    //ä½œæˆ
     auto heap = std::make_unique<Heap>();
     if (heap->Set(device, type, num, shaderVisible)) {
         map.emplace(type, std::move(heap));
         return true;
     }
-    assert(false && "ƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒvì¬_¸”s");
+    assert(false && "ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ä½œæˆ_å¤±æ•—");
     return false;
 }
 
-//•K—v‚Èƒq[ƒvì¬
-//DXGIƒfƒoƒCƒXQÆ
-//‘S‚Äì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool HeapManager::Create(const DXGIDevice& dxgiDevice) noexcept {
-    //RTVƒq[ƒvì¬
+    //RTVãƒ’ãƒ¼ãƒ—ä½œæˆ
     if (!Set(dxgiDevice.GetDevice(), D3D12_DESCRIPTOR_HEAP_TYPE_RTV, 2, false)) {
-        assert(false && "RTVƒq[ƒvì¬_¸”s");
+        assert(false && "RTVãƒ’ãƒ¼ãƒ—ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //CBV_SRV_UAVƒq[ƒvì¬
+    //CBV_SRV_UAVãƒ’ãƒ¼ãƒ—ä½œæˆ
     if (!Set(dxgiDevice.GetDevice(), D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 128, true)) {
-        assert(false && "CBV_SRV_UAVƒq[ƒvì¬_¸”s");
+        assert(false && "CBV_SRV_UAVãƒ’ãƒ¼ãƒ—ä½œæˆ_å¤±æ•—");
         return false;
     }
-    //DSVƒq[ƒvì¬  ƒfƒvƒXƒoƒbƒtƒ@[‚®‚ç‚¢?
+    //DSVãƒ’ãƒ¼ãƒ—ä½œæˆ  ãƒ‡ãƒ—ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ãã‚‰ã„?
     if (!Set(dxgiDevice.GetDevice(), D3D12_DESCRIPTOR_HEAP_TYPE_DSV, 1, false)) {
-        assert(false && "DSVƒq[ƒvì¬_¸”s");
+        assert(false && "DSVãƒ’ãƒ¼ãƒ—ä½œæˆ_å¤±æ•—");
         return false;
     }
     return true;
 }
 
-//ƒq[ƒv‚Ìæ“¾
-//æ“¾‚µ‚½‚¢ƒq[ƒv‚Ì‘®«
-//ƒq[ƒv‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ã®å–å¾—
+/// </summary>
+/// <param name="type">å–å¾—ã—ãŸã„ãƒ’ãƒ¼ãƒ—ã®å±æ€§</param>
+/// <returns>ãƒ’ãƒ¼ãƒ—ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12DescriptorHeap* HeapManager::GetHeap(const D3D12_DESCRIPTOR_HEAP_TYPE type) const noexcept {
     const auto get = map.find(type);
-    //ì¬‚µ‚Ä‚é‚©Šm”F
+    //ä½œæˆã—ã¦ã‚‹ã‹ç¢ºèª
     if (get == map.end()) {
-        assert(false && "æ“¾‚µ‚æ‚¤‚Æ‚µ‚½ƒq[ƒv_–¢ì¬");
+        assert(false && "å–å¾—ã—ã‚ˆã†ã¨ã—ãŸãƒ’ãƒ¼ãƒ—_æœªä½œæˆ");
         return nullptr;
     }
     return get->second->GetHeap();
 }
 
-//ƒq[ƒv”Ô†æ“¾
-//æ“¾‚µ‚½‚¢ƒq[ƒv‚Ì‘®«
-//ƒq[ƒv‚Ì”Ô†
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ã®ç©ºã„ã¦ã„ã‚‹ç•ªå·å–å¾—
+/// </summary>
+/// <param name="type">å–å¾—ã—ãŸã„ãƒ’ãƒ¼ãƒ—ã®å±æ€§</param>
+/// <returns>ãƒ’ãƒ¼ãƒ—ã®ç•ªå·</returns>
 [[nodiscard]] std::optional<UINT> HeapManager::GetNum(const D3D12_DESCRIPTOR_HEAP_TYPE type) const noexcept {
     const auto get = map.find(type);
-    //ì¬‚µ‚Ä‚é‚©Šm”F
+    //ä½œæˆã—ã¦ã‚‹ã‹ç¢ºèª
     if (get == map.end()) {
-        assert(false && "æ“¾‚µ‚æ‚¤‚Æ‚µ‚½ƒq[ƒv_–¢ì¬");
+        assert(false && "å–å¾—ã—ã‚ˆã†ã¨ã—ãŸãƒ’ãƒ¼ãƒ—_æœªä½œæˆ");
         return std::nullopt;
     }
     return get->second->GetNum();
 }
 
-//ƒq[ƒv‚ğ‰ğ•ú
-//‰ğ•ú‚µ‚½‚¢ƒq[ƒv‘®«@‰ğ•ú‚µ‚½‚¢”Ô†
+/// <summary>
+/// ãƒ’ãƒ¼ãƒ—ã‚’è§£æ”¾
+/// </summary>
+/// <param name="type">ãƒ’ãƒ¼ãƒ—ã®å±æ€§</param>
+/// <param name="num">è§£æ”¾ã—ãŸã„ç•ªå·</param>
 void HeapManager::Release(const D3D12_DESCRIPTOR_HEAP_TYPE type, const UINT num) const noexcept {
     const auto get = map.find(type);
-    //ì¬‚µ‚Ä‚é‚©Šm”F
+    //ä½œæˆã—ã¦ã‚‹ã‹ç¢ºèª
     if (get == map.end()) {
-        assert(false && "‰ğ•ú‚µ‚æ‚¤‚Æ‚µ‚½ƒq[ƒv_–¢ì¬");
+        assert(false && "è§£æ”¾ã—ã‚ˆã†ã¨ã—ãŸãƒ’ãƒ¼ãƒ—_æœªä½œæˆ");
         return;
     }
     get->second->Release(num);

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <d3d12.h>
 #include <wrl/client.h>
@@ -9,37 +9,59 @@
 #include "../../../DirectX/Comm_Fence.h"
 #include <optional>
 
-//•`‰æƒp[ƒc
+//æç”»ãƒ‘ãƒ¼ãƒ„
 struct RenderMesh {
-	D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};	//’¸“_ƒoƒbƒtƒ@[ƒrƒ…[
-	D3D12_VERTEX_BUFFER_VIEW texCoordView{};		//UVƒoƒbƒtƒ@[ƒrƒ…[
-	D3D12_VERTEX_BUFFER_VIEW normalView{};			//–@üƒoƒbƒtƒ@[ƒrƒ…[
-	D3D12_INDEX_BUFFER_VIEW indexBufferView{};		//w”ƒoƒbƒtƒ@[ƒrƒ…[
-	UINT indexCount{};	//ƒCƒ“ƒfƒbƒNƒX”
-	std::optional<UINT> heapNum{};	//g—p‚µ‚Ä‚¢‚éƒq[ƒv‚Ì”Ô†
+	D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};	//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒ“ãƒ¥ãƒ¼
+	D3D12_VERTEX_BUFFER_VIEW texCoordView{};		//UVãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒ“ãƒ¥ãƒ¼
+	D3D12_VERTEX_BUFFER_VIEW normalView{};			//æ³•ç·šãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒ“ãƒ¥ãƒ¼
+	D3D12_INDEX_BUFFER_VIEW indexBufferView{};		//æŒ‡æ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ãƒ“ãƒ¥ãƒ¼
+	UINT indexCount{};	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+	std::optional<UINT> heapNum{};	//ä½¿ç”¨ã—ã¦ã„ã‚‹ãƒ’ãƒ¼ãƒ—ã®ç•ªå·
 };
 
-//•`‰æƒ‚ƒfƒ‹‚Ìƒeƒ“ƒvƒŒ[ƒg
+/// <summary>
+/// æç”»ãƒ¢ãƒ‡ãƒ«ã®ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ GPUã«ãƒ‡ãƒ¼ã‚¿ã‚’æ¸¡ã™è¨­è¨ˆ
+/// </summary>
 class Model {
 protected:
-	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> buffer{};	//’¸“__w”ƒoƒbƒtƒ@[
-	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> textureBuffer{};	//ƒeƒNƒXƒ`ƒƒ[ƒoƒbƒtƒ@[
+	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> buffer{};	//é ‚ç‚¹_æŒ‡æ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼
+	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> textureBuffer{};	//ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒãƒƒãƒ•ã‚¡ãƒ¼
 
-	std::vector<RenderMesh> renMesh{};	//•`‰æî•ñ‚Ì‰ò
+	std::vector<RenderMesh> renMesh{};	//æç”»æƒ…å ±ã®å¡Š
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	Model() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~Model() = default;
 
-	//ƒoƒbƒtƒ@[ì¬
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒg_ƒtƒFƒ“ƒXQÆ@ƒf[ƒ^ƒ|ƒCƒ“ƒ^[@ƒf[ƒ^ƒTƒCƒY@’¸“_/w”_ƒoƒbƒtƒ@[@ƒAƒbƒvƒ[ƒh—pƒoƒbƒtƒ@\
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆ_ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+	/// <param name="pData">ãƒ‡ãƒ¼ã‚¿ãƒã‚¤ãƒ³ã‚¿ãƒ¼</param>
+	/// <param name="dataSize">ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚º</param>
+	/// <param name="buffer">é ‚ç‚¹/æŒ‡æ•°_ãƒãƒƒãƒ•ã‚¡ãƒ¼</param>
+	/// <param name="upBuffer">ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ç”¨ãƒãƒƒãƒ•ã‚¡â€•</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool CreateBuffer(const DXGIDevice& dxgiDevice, const Comm_Fence& comm_fence, const void* pData, const UINT64 dataSize, Microsoft::WRL::ComPtr<ID3D12Resource>& buffer, Microsoft::WRL::ComPtr<ID3D12Resource>& upBuffer) noexcept;
 
-	//ƒeƒNƒXƒ`ƒƒ[ƒoƒbƒtƒ@[ì¬
-	//DXGIƒfƒoƒCƒXQÆ@ƒRƒ}ƒ“ƒhƒZƒbƒg_ƒtƒFƒ“ƒXQÆ@ƒƒ^ƒf[ƒ^@ƒCƒ[ƒW@ƒeƒNƒXƒ`ƒƒ\ƒoƒbƒtƒ@[@ƒAƒbƒvƒ[ƒh—pƒoƒbƒtƒ@\
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ¼ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="comm_fence">ã‚³ãƒãƒ³ãƒ‰ã‚»ãƒƒãƒˆ_ãƒ•ã‚§ãƒ³ã‚¹å‚ç…§</param>
+	/// <param name="metadata">ãƒ¡ã‚¿ãƒ‡ãƒ¼ã‚¿</param>
+	/// <param name="image">ã‚¤ãƒ¡ãƒ¼ã‚¸</param>
+	/// <param name="buffer">ãƒ†ã‚¯ã‚¹ãƒãƒ£â€•ãƒãƒƒãƒ•ã‚¡ãƒ¼</param>
+	/// <param name="upBuffe">ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ç”¨ãƒãƒƒãƒ•ã‚¡â€•</param>
+	/// <param name="heapNum">ãƒ’ãƒ¼ãƒ—ç•ªå·</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool CreateTexture(const DXGIDevice& dxgiDevice, const Comm_Fence& comm_fence, const DirectX::TexMetadata& metadata, const DirectX::Image& image, Microsoft::WRL::ComPtr<ID3D12Resource>& buffer, Microsoft::WRL::ComPtr<ID3D12Resource>& upBuffe, std::optional<UINT>& heapNum) noexcept;
 
 };
-

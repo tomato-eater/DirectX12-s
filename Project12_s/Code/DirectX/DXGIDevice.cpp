@@ -1,17 +1,19 @@
-#include "DXGIDevice.h"
+ï»¿#include "DXGIDevice.h"
 
 #include <cassert>
 
 #pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "d3d12.lib")
 
-//DXGIƒtƒ@ƒNƒgƒŠ[‚Ìì¬
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã®ä½œæˆ
+/// </summary>
+/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool DXGIDevice::CreateFactory() noexcept {
 	UINT factoryFlags = 0;
 
 # if defined(_DEBUG)
-	//DXGIƒfƒoƒbƒOƒŒƒCƒ„[‚ğ—LŒø‰»
+	//DXGIãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’æœ‰åŠ¹åŒ–
 	factoryFlags |= DXGI_CREATE_FACTORY_DEBUG;
 # endif
 
@@ -22,35 +24,37 @@
 	return true;
 }
 
-//DXGIƒAƒ_ƒvƒ^[‚Ìì¬
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®ä½œæˆ
+/// </summary>
+/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool DXGIDevice::CreateAdapter() noexcept {
 	Microsoft::WRL::ComPtr<IDXGIAdapter4> ada{};
-	//ƒAƒ_ƒvƒ^[‚Ì—ñ‹“
+	//ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®åˆ—æŒ™
 	for (UINT i = 0; factory->EnumAdapterByGpuPreference(i, DXGI_GPU_PREFERENCE_UNSPECIFIED, IID_PPV_ARGS(&ada)) != DXGI_ERROR_NOT_FOUND; i++) {
 		DXGI_ADAPTER_DESC3 desc{};
 		ada->GetDesc3(&desc);
 
-		//ƒ\ƒtƒgƒEƒFƒAƒAƒ_ƒvƒ^[‚ÍƒXƒLƒbƒv
+		//ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã¯ã‚¹ã‚­ãƒƒãƒ—
 		if (desc.Flags & DXGI_ADAPTER_FLAG3_SOFTWARE) {
 			continue;
 		}
 
-		//D3D12 ‚ªg—p‚Å‚«‚È‚¢ƒAƒ_ƒvƒ^[‚ÍƒXƒLƒbƒv
+		//D3D12 ãŒä½¿ç”¨ã§ããªã„ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã¯ã‚¹ã‚­ãƒƒãƒ—
 		if (FAILED(D3D12CreateDevice(ada.Get(), D3D_FEATURE_LEVEL_11_0, _uuidof(ID3D12Device), nullptr))) {
 			continue;
 		}
 
-		//ƒAƒ_ƒvƒ^[‚ğ•Û‘¶
+		//ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã‚’ä¿å­˜
 		if (SUCCEEDED(ada.As(&adapter))) {
 			return true;
 		}
 	}
-	assert(false && "DXGI-ƒAƒ_ƒvƒ^[ì¬_¸”s");
+	assert(false && "DXGI-ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ä½œæˆ_å¤±æ•—");
 	return false;
 }
 
-//D3D12 ƒfƒoƒCƒX‚Ìì¬‚Ég—p‚·‚éƒŒƒxƒ‹
+//D3D12 ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆã«ä½¿ç”¨ã™ã‚‹ãƒ¬ãƒ™ãƒ«
 D3D_FEATURE_LEVEL levels[] = {
 	D3D_FEATURE_LEVEL_12_2,
 	D3D_FEATURE_LEVEL_12_1,
@@ -59,72 +63,82 @@ D3D_FEATURE_LEVEL levels[] = {
 	D3D_FEATURE_LEVEL_11_0
 };
 
-//ƒfƒoƒCƒX‚Ìì¬
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// D3D12ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆ
+/// </summary>
+/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool DXGIDevice::CreateDevice() noexcept {
 
-	//levels‚Ì‡‚ÉŠm”F
+	//levelsã®é †ã«ç¢ºèª
 	for (auto& level : levels) {
-		//ƒfƒoƒCƒX‚Ìì¬
+		//ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆ
 		if (FAILED(D3D12CreateDevice(adapter.Get(), level, IID_PPV_ARGS(&device)))) {
 			continue;
 		}
 		return true;
 	}
 
-	assert(false && "ƒfƒoƒCƒXì¬_¸”s");
+	assert(false && "ãƒ‡ãƒã‚¤ã‚¹ä½œæˆ_å¤±æ•—");
 	return false;
 }
 
-//ƒtƒ@ƒNƒgƒŠ[AƒAƒ_ƒvƒ^[AƒfƒoƒCƒX‚Ìì¬
-//‘S‚Äì¬¬Œ÷Atrue
+/// <summary>
+/// ãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã€ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã€ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆ
+/// </summary>
+/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool DXGIDevice::Create() noexcept {
-#if _DEBUG  //ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì—LŒø‰»
+#if _DEBUG  //ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æœ‰åŠ¹åŒ–
 	Microsoft::WRL::ComPtr<ID3D12Debug> debug;
 	if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debug)))) {
 		debug->EnableDebugLayer();
 	}
 #endif
 
-	//DXGIƒtƒ@ƒNƒgƒŠ[‚Ìì¬
+	//DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã®ä½œæˆ
 	if (!CreateFactory()) {
-		assert(false && "DXGIƒtƒ@ƒNƒgƒŠ[ì¬_¸”s");
+		assert(false && "DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 
-	//DXGIƒAƒ_ƒvƒ^[‚Ìì¬
+	//DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®ä½œæˆ
 	if (!CreateAdapter()) {
-		assert(false && "DXGIƒAƒ_ƒvƒ^[ì¬_¸”s");
+		assert(false && "DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 
-	//D3D12ƒfƒoƒCƒX‚Ìì¬
+	//D3D12ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆ
 	if (!CreateDevice()) {
-		assert(false && "D3D12ƒfƒoƒCƒXì¬_¸”s");
+		assert(false && "D3D12ãƒ‡ãƒã‚¤ã‚¹ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 
 	return true;
 }
 
-//DXGIƒtƒ@ƒNƒgƒŠ[æ“¾
-//DXGIƒtƒ@ƒNƒgƒŠ[‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼å–å¾—
+/// </summary>
+/// <returns>DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 [[nodiscard]] IDXGIFactory6* DXGIDevice::GetFactory() const noexcept {
 	if (!factory) {
-		assert(false && "DXGIƒtƒ@ƒNƒgƒŠ[”z•z_¸”s");
+		assert(false && "DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼é…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return factory.Get();
 }
 
-//DXGIƒAƒ_ƒvƒ^[‚Ìæ“¾
-//DXGIƒAƒ_ƒvƒ^[‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®å–å¾—
+///	</summary>
+/// <returns>DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 [[nodiscard]] IDXGIAdapter4* DXGIDevice::GetAdapter() const noexcept {
 	return adapter.Get();
 }
 
-//D3D12ƒfƒoƒCƒX‚Ìæ“¾
-//D3D12ƒfƒoƒCƒX‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// D3D12ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
+/// </summary>
+/// <returns>D3D12ãƒ‡ãƒã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 [[nodiscard]] ID3D12Device* DXGIDevice::GetDevice() const noexcept {
 	return device.Get();
 }

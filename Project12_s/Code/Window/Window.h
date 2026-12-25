@@ -1,31 +1,62 @@
-#pragma once
+ï»¿#pragma once
 
 #include <Windows.h>
 #include <utility>
 
-//ƒEƒBƒ“ƒhƒEŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class Window final {
-	HWND handle{};		//ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
-	std::pair<uint16_t, uint16_t> size{};	//ƒEƒBƒ“ƒhƒEƒTƒCƒY
+	HWND handle{};		//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
+	std::pair<uint16_t, uint16_t> size{};	//ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º
+
+	/// <summary>
+	/// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ—ãƒ­â€•ã‚¸ãƒ£ãƒ¼
+	/// </summary>
+	/// <param name="hwnd">ãƒãƒ³ãƒ‰ãƒ«</param>
+	/// <param name="uMsg">ç™ºç”Ÿã—ãŸãƒ¡ãƒƒã‚»ãƒ¼ã‚¸</param>
+	/// <param name="wParam">è¿½åŠ æƒ…å ±_1</param>
+	/// <param name="lParam">è¿½åŠ æƒ…å ±_2</param>
+	/// <returns>çµæœ</returns>
+	[[nodiscard]] static LRESULT CALLBACK MyWindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	Window() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~Window() = default;
 
-	//ƒEƒBƒ“ƒhƒE¶¬
-	//ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹@ƒ^ƒCƒgƒ‹@(ƒEƒBƒ“ƒhƒEƒTƒCƒY)
-	//¶¬¬Œ÷Atrue
+
+	/// <summary>
+	/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç”Ÿæˆ
+	/// </summary>
+	/// <param name="hInstance">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«</param>
+	/// <param name="title">ã‚¿ã‚¤ãƒˆãƒ«</param>
+	/// <param name="s">(ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º)</param>
+	/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const HINSTANCE hInstance, const wchar_t* title, const std::pair<uint16_t, uint16_t> s = {}) noexcept;
 
-	//ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹æ“¾
-	//ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
+	/// <summary>
+	/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«å–å¾—
+	/// </summary>
+	/// <returns>ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«</returns>
 	[[nodiscard]] HWND GetHandle() const noexcept;
 
-	//ƒEƒBƒ“ƒhƒEƒTƒCƒYæ“¾
-	//ƒEƒBƒ“ƒhƒEƒTƒCƒY
+	/// <summary>
+	/// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºå–å¾—
+	/// </summary>
+	/// <returns>ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º</returns>
 	[[nodiscard]] std::pair<uint16_t, uint16_t> GetSize() const noexcept;
 
-	//ƒƒbƒZ[ƒWƒ‹[ƒv
+
+	/// <summary>
+	/// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ«ãƒ¼ãƒ—
+	/// </summary>
+	/// <returns>ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ ? true : false</returns>
 	[[nodiscard]] bool messageLoop() const noexcept;
 };
 

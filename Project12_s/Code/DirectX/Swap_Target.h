@@ -1,39 +1,60 @@
-#pragma once
+ï»¿#pragma once
 
 #include "RenderTarget.h"
 
 #include "Comm_Fence.h"
 
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“_ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³_ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class Swap_Target final {
-	SwapChain swapChain{};		//ƒXƒƒbƒvƒ`ƒFƒCƒ“ŠÇ—ƒNƒ‰ƒXƒCƒ“ƒXƒ^ƒ“ƒX
+	SwapChain swapChain{};		//ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ç®¡ç†ã‚¯ãƒ©ã‚¹ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	RenderTarget renderTarget{};//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ŠÇ—ƒNƒ‰ƒXƒCƒ“ƒXƒ^ƒ“ƒX
+	RenderTarget renderTarget{};//ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ç®¡ç†ã‚¯ãƒ©ã‚¹ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	Swap_Target() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~Swap_Target() = default;
 
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ÆƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg(ƒoƒbƒNƒoƒbƒtƒ@)ì¬
-	//ƒEƒBƒ“ƒhƒEŽQÆ@DXGIƒfƒoƒCƒXŽQÆ@ƒRƒ}ƒ“ƒhƒOƒ‹[ƒvŽQÆ@ƒq[ƒvŽQÆ
-	//—¼ŽÒì¬¬Œ÷ŽžAtrue
+	/// <summary>
+	/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã¨ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡)ä½œæˆ
+	/// </summary>
+	/// <param name="window">ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å‚ç…§</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <param name="command">ã‚³ãƒžãƒ³ãƒ‰ã‚°ãƒ«ãƒ¼ãƒ—å‚ç…§</param>
+	/// <returns>ä¸¡æ–¹ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const Window& window, const DXGIDevice& dxgiDevice, const Comm_Fence& command) noexcept;
-
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“‚ÌŽæ“¾
-	//ƒXƒƒbƒvƒ`ƒFƒCƒ“ƒCƒ“ƒXƒ^ƒ“ƒX
+	
+	/// <summary>
+	/// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã®å–å¾—
+	/// </summary>
+	/// <returns>ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 	[[nodiscard]] SwapChain GetSwap() const noexcept;
-
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒg‚ÌŽæ“¾
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒXƒ^ƒ“ƒX
+	
+	/// <summary>
+	/// ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®å–å¾—
+	/// </summary>
+	/// <returns>ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 	[[nodiscard]] RenderTarget GetTarget() const noexcept;
 
-	//CPU—pƒnƒ“ƒhƒ‹‚ðŽæ“¾(RTV)
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX@DXGIƒfƒoƒCƒXŽQÆ@ƒq[ƒvŽQÆ
-	//CPU—pƒnƒ“ƒhƒ‹(RTV)
+	/// <summary>
+	/// CPUç”¨ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—(RTV)
+	/// </summary>
+	/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+	/// <returns>CPUç”¨ãƒãƒ³ãƒ‰ãƒ«(RTV)</returns>
 	[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE GetHandleCPU(const UINT index, const DXGIDevice& dxgiDevice) const noexcept;
 
-	//GPU—pƒnƒ“ƒhƒ‹‚ÌŽæ“¾(CSU)
-	//ƒŒƒ“ƒ_\ƒ^[ƒQƒbƒgƒCƒ“ƒfƒbƒNƒX@ƒq[ƒvŽQÆ
-	//GPU—pƒnƒ“ƒhƒ‹(CSU)
+	/// <summary>
+	/// GPUç”¨ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—(CSU)
+	/// </summary>
+	/// <param name="index">ãƒ¬ãƒ³ãƒ€â€•ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+	/// <returns>GPUç”¨ãƒãƒ³ãƒ‰ãƒ«(CSU)</returns>
 	[[nodiscard]] D3D12_GPU_DESCRIPTOR_HANDLE GetHandleGPU(const UINT index) const noexcept;
 };

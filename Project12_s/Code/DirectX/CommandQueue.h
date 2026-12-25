@@ -1,22 +1,33 @@
-#pragma once
+ï»¿#pragma once
 
 #include "DXGIDevice.h"
 
-//ƒRƒ}ƒ“ƒhƒLƒ…[ŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class CommandQueue final{
-	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue{};	//ƒRƒ}ƒ“ƒhƒLƒ…[
+	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue{};	//ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	CommandQueue() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~CommandQueue() = default;
 
-	//ƒLƒ…[ì¬
-	//DXGIƒfƒoƒCƒX‚ÌQÆ
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®ä½œæˆ
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹ã®å‚ç…§</param>
+	/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice) noexcept;
 
-	//ƒLƒ…[‚Ìæ“¾
-	//ƒLƒ…[‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®å–å¾—
+	/// </summary>
+	/// <returns>ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 	[[nodiscard]] ID3D12CommandQueue* Get() const noexcept;
 };
-

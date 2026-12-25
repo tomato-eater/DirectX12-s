@@ -1,44 +1,66 @@
-#pragma once
+ï»¿#pragma once
 
 #include <d3d12.h>
 #include <dxgi1_6.h>
 #include <wrl/client.h>
 
-//DirectX Graphics Infrastructure (DXGI) ƒfƒoƒCƒXŠÇ—ƒNƒ‰ƒX
+/// <summary>
+/// DirectX Graphics Infrastructure (DXGI) ãƒ‡ãƒã‚¤ã‚¹ç®¡ç†ã‚¯ãƒ©ã‚¹
+/// </summary>
 class DXGIDevice final {
-	Microsoft::WRL::ComPtr<IDXGIFactory6> factory{};	//DXGIƒtƒ@ƒNƒgƒŠ[
-	Microsoft::WRL::ComPtr<IDXGIAdapter4> adapter{};	//DXGIƒAƒ_ƒvƒ^[
-	Microsoft::WRL::ComPtr<ID3D12Device> device{};		//D3D12ƒfƒoƒCƒX
+	Microsoft::WRL::ComPtr<IDXGIFactory6> factory{};	//DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼
+	Microsoft::WRL::ComPtr<IDXGIAdapter4> adapter{};	//DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼
+	Microsoft::WRL::ComPtr<ID3D12Device> device{};		//D3D12ãƒ‡ãƒã‚¤ã‚¹
 
-	//DXGIƒtƒ@ƒNƒgƒŠ[‚Ìì¬
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã®ä½œæˆ
+	/// </summary>
+	/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool CreateFactory() noexcept;
 
-	//DXGIƒAƒ_ƒvƒ^[‚Ìì¬
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®ä½œæˆ
+	/// </summary>
+	/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool CreateAdapter() noexcept;
 
-	//D3D12ƒfƒoƒCƒX‚Ìì¬
-	//ì¬¬Œ÷Atrue
+	/// <summary>
+	/// D3D12ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆ
+	/// </summary>
+	/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool CreateDevice() noexcept;
 
 public:
+	/// <summary>
+	/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	DXGIDevice() = default;
+	/// <summary>
+	/// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	/// </summary>
 	~DXGIDevice() = default;
 
-	//ƒtƒ@ƒNƒgƒŠ[AƒAƒ_ƒvƒ^[AƒfƒoƒCƒX‚Ìì¬
-	//‘S‚Äì¬¬Œ÷Atrue
+	/// <summary>
+	/// ãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã€ã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã€ãƒ‡ãƒã‚¤ã‚¹ã®ä½œæˆ
+	/// </summary>
+	/// <returns>ç”ŸæˆæˆåŠŸ ? true : false </returns>
 	[[nodiscard]] bool Create() noexcept;
 
-	//DXGIƒtƒ@ƒNƒgƒŠ[æ“¾
-	//DXGIƒtƒ@ƒNƒgƒŠ[‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼å–å¾—
+	/// </summary>
+	/// <returns>DXGIãƒ•ã‚¡ã‚¯ãƒˆãƒªãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 	[[nodiscard]] IDXGIFactory6* GetFactory() const noexcept;
 
-	//DXGIƒAƒ_ƒvƒ^[‚Ìæ“¾
-	//DXGIƒAƒ_ƒvƒ^[‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®å–å¾—
+	///	</summary>
+	/// <returns>DXGIã‚¢ãƒ€ãƒ—ã‚¿ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 	[[nodiscard]] IDXGIAdapter4* GetAdapter() const noexcept;
 
-	//D3D12ƒfƒoƒCƒX‚Ìæ“¾
-	//D3D12ƒfƒoƒCƒX‚Ìƒ|ƒCƒ“ƒ^[
+	/// <summary>
+	/// D3D12ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
+	/// </summary>
+	/// <returns>D3D12ãƒ‡ãƒã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼ </returns>
 	[[nodiscard]] ID3D12Device* GetDevice() const noexcept;
 };

@@ -1,23 +1,35 @@
-#pragma once
+﻿#pragma once
 
 #include "DXGIDevice.h"
 
-//�R�}���h�A���P�[�^�[�Ǘ��N���X
+/// <summary>
+/// コマンドアロケーター管理クラス
+/// </summary>
 class CommandAllocator final {
-	Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator{};	//�R�}���h�A���P�[�^�[
+	Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator{};	//コマンドアロケーター
 
 public:
+	/// <summary>
+	/// コンストラクタ
+	/// </summary>
 	CommandAllocator() = default;
+	/// <summary>
+	/// デストラクタ
+	/// </summary>
 	~CommandAllocator() = default;
 
-	//�A���P�[�^�[�쐬(����)
-	//DXGI�f�o�C�X�Q�Ɓ@�ݒ肵��������
-	//�쐬�������Atrue
+	/// <summary>
+	/// コマンドアロケーター作成
+	/// </summary>
+	/// <param name="dxgiDevice">DXGIデバイス参照</param>
+	/// <param name="type">設定したい属性</param>
+	/// <returns>作成成功 ? true : false</returns>
 	[[nodiscard]] bool Create(const DXGIDevice& dxgiDevice, const D3D12_COMMAND_LIST_TYPE type) noexcept;
 
-	//�A���P�[�^�[�̎擾
-	//�A���P�[�^�[�C���f�b�N�X
-	//�A���P�[�^�[�̃|�C���^�[
+	/// <summary>
+	/// コマンドアロケーターの取得
+	/// </summary>
+	/// <returns>コマンドアロケーターのポインター</returns>
 	[[nodiscard]] ID3D12CommandAllocator* Get() const noexcept;
 };
 

@@ -1,66 +1,79 @@
-#include "Comm_Fence.h"
+ï»¿#include "Comm_Fence.h"
 
 #include <cassert>
 
-//ƒRƒ}ƒ“ƒh_ƒLƒ…[_ƒAƒƒP[ƒ^[_ƒŠƒXƒg ƒtƒFƒ“ƒXì¬
-//DXGIƒfƒoƒCƒX‚ÌQÆ@ƒŠƒXƒg‚Ì‘®«
-//‘S‚Äì¬¬Œ÷‚ÅAtrue
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰_ã‚­ãƒ¥ãƒ¼_ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼_ãƒªã‚¹ãƒˆ ãƒ•ã‚§ãƒ³ã‚¹ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹ã®å‚ç…§</param>
+/// <param name="type">ãƒªã‚¹ãƒˆã®å±æ€§</param>
+/// <returns>å…¨ã¦ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool Comm_Fence::Create(const DXGIDevice& dxgiDevice, const D3D12_COMMAND_LIST_TYPE type) noexcept {
-	//ƒRƒ}ƒ“ƒhƒLƒ…[ì¬
+	//ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ä½œæˆ
 	if (!queue.Create(dxgiDevice)) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒLƒ…[ì¬_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[ì¬(•¡”)
+	//ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ä½œæˆ(è¤‡æ•°)
 	for (auto& allocator : allocators) {
 		if (!allocator.Create(dxgiDevice, type)) {
-			assert(false && "ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[ì¬_¸”s");
+			assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ä½œæˆ_å¤±æ•—");
 			return false;
 		}
 	}
-	//ƒRƒ}ƒ“ƒhƒŠƒXƒgì¬
+	//ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆä½œæˆ
 	if (!list.Create(dxgiDevice, allocators.at(0), type)) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒŠƒXƒgì¬_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆä½œæˆ_å¤±æ•—");
 		return false;
 	}
-	//ƒtƒFƒ“ƒXì¬
+	//ãƒ•ã‚§ãƒ³ã‚¹ä½œæˆ
 	if (!fence.Create(dxgiDevice)) {
-		assert(false && "ƒtƒFƒ“ƒXì¬_¸”s");
+		assert(false && "ãƒ•ã‚§ãƒ³ã‚¹ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//ƒoƒbƒtƒ@[”æ“¾
-//ƒoƒbƒtƒ@[”
+/// <summary>
+/// ãƒãƒƒãƒ•ã‚¡ãƒ¼æ•°å–å¾—
+/// </summary>
+/// <returns>ãƒãƒƒãƒ•ã‚¡ãƒ¼æ•°</returns>
 [[nodiscard]] uint8_t Comm_Fence::GetBuffCount() const noexcept {
 	return bufferCount;
 }
 
-//ƒLƒ…[‚Ìæ“¾
-//ƒLƒ…[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®å–å¾—
+/// </summary>
+/// <returns>ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 [[nodiscard]] CommandQueue Comm_Fence::Queue() const noexcept {
 	return queue;
 }
 
-//ƒAƒƒP[ƒ^[‚Ìæ“¾
-//ƒAƒƒP[ƒ^[ƒCƒ“ƒfƒbƒNƒX
-//ƒAƒƒP[ƒ^[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã®å–å¾—
+/// </summary>
+/// <param name="index">ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
+/// <returns>ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 [[nodiscard]] CommandAllocator Comm_Fence::Allocator(const uint8_t index) const noexcept {
 	if (index < 0 || allocators.size() <= index) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[_”ÍˆÍŠO‚ğw’è");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼_ç¯„å›²å¤–ã‚’æŒ‡å®š");
 		return CommandAllocator{};
 	}
 	return allocators.at(index);
 }
 
-//ƒŠƒXƒg‚Ìæ“¾
-//ƒŠƒXƒg‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®å–å¾—
+/// </summary>
+/// <returns>ã‚³ãƒãƒ³ãƒ‰ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹</returns>
 [[nodiscard]] CommandList Comm_Fence::List() const noexcept {
 	return list;
 }
 
-//ƒtƒFƒ“ƒX‘Ò‹@
+/// <summary>
+/// ãƒ•ã‚§ãƒ³ã‚¹å¾…æ©Ÿ
+/// </summary>
 void Comm_Fence::WaitFence() noexcept {
 	queue.Get()->Signal(fence.GetFence(), next);
 	fence.Check(next);
@@ -68,29 +81,33 @@ void Comm_Fence::WaitFence() noexcept {
 	next++;
 }
 
-//ƒtƒFƒ“ƒX‚ÌŠm”F@ƒAƒƒP[ƒ^[‚ÆƒŠƒXƒg‚ÌƒŠƒZƒbƒg
-//ƒAƒƒP[ƒ^[ƒCƒ“ƒfƒbƒNƒX
+/// <summary>
+/// ãƒ•ã‚§ãƒ³ã‚¹ã®ç¢ºèªã€€ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã¨ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®ãƒªã‚»ãƒƒãƒˆ
+/// </summary>
+/// <param name="index">ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
 void Comm_Fence::Reset(const uint8_t index) noexcept {
 	if (index < 0 || values.size() <= index) {
-		assert(false && "ƒtƒFƒ“ƒX’l_”ÍˆÍŠO");
+		assert(false && "ãƒ•ã‚§ãƒ³ã‚¹å€¤_ç¯„å›²å¤–");
 		return;
 	}
-	//ƒtƒFƒ“ƒX‚ÌŠm”F
+	//ãƒ•ã‚§ãƒ³ã‚¹ã®ç¢ºèª
 	fence.Check(values.at(index));
 
 	if (index < 0 || allocators.size() <= index) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^ƒŠƒZƒbƒg_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒªã‚»ãƒƒãƒˆ_å¤±æ•—");
 		return;
 	}
-	//ƒŠƒZƒbƒg
+	//ãƒªã‚»ãƒƒãƒˆ
 	allocators.at(index).Get()->Reset();
 	list.Get()->Reset(allocators.at(index).Get(), nullptr);
 }
 
-//ƒrƒ…[ƒ|[ƒg_ƒVƒU[‹éŒ`‚Ìİ’è
-//c‰¡ƒTƒCƒY
+/// <summary>
+/// ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆ_ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
+/// </summary>
+/// <param name="size">ç¸¦æ¨ªã‚µã‚¤ã‚º</param>
 void Comm_Fence::ViewportRect(const std::pair<uint16_t, uint16_t> size) noexcept {
-	//ƒrƒ…[ƒ{[ƒh‚Ìİ’è
+	//ãƒ“ãƒ¥ãƒ¼ãƒœãƒ¼ãƒ‰ã®è¨­å®š
 	D3D12_VIEWPORT viewport{
 		0.0f, 0.0f,
 		static_cast<float>(size.first), static_cast<float>(size.second),
@@ -98,7 +115,7 @@ void Comm_Fence::ViewportRect(const std::pair<uint16_t, uint16_t> size) noexcept
 	};
 	list.Get()->RSSetViewports(1, &viewport);
 
-	//ƒVƒU[‹éŒ`‚Ìİ’è
+	//ã‚·ã‚¶ãƒ¼çŸ©å½¢ã®è¨­å®š
 	D3D12_RECT rect = {
 		0, 0,
 		static_cast<INT64>(size.first), static_cast<UINT64>(size.second)
@@ -106,20 +123,26 @@ void Comm_Fence::ViewportRect(const std::pair<uint16_t, uint16_t> size) noexcept
 	list.Get()->RSSetScissorRects(1, &rect);
 }
 
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆé–‰é–ã€€ãƒªã‚¹ãƒˆã‚’ã‚­ãƒ¥ãƒ¼ã«é€ä¿¡
+/// </summary>
 void Comm_Fence::Execute() noexcept {
-	//ƒRƒ}ƒ“ƒhƒŠƒXƒg•Â½
+	//ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆé–‰é–
 	list.Get()->Close();
-	//ƒŠƒXƒg¨ƒLƒ…[‚É‘—M
+	//ãƒªã‚¹ãƒˆâ†’ã‚­ãƒ¥ãƒ¼ã«é€ä¿¡
 	ID3D12CommandList* ppLists[] = { list.Get() };
 	queue.Get()->ExecuteCommandLists(_countof(ppLists), ppLists);
 }
 
-//ƒRƒ}ƒ“ƒhƒŠƒXƒg•Â½@ƒŠƒXƒg‚ğƒLƒ…[‚É‘—M@ƒtƒFƒ“ƒXXV
-//ƒXƒƒbƒvƒ`ƒFƒCƒ“QÆ@ƒoƒbƒNƒoƒbƒtƒ@[ƒCƒ“ƒfƒbƒNƒX
+/// <summary>
+/// ãƒ—ãƒ¬ã‚¼ãƒ³ãƒˆã€€ãƒ•ã‚§ãƒ³ã‚¹æ›´æ–°
+/// </summary>
+/// <param name="swapChain">ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ã‚¤ãƒ³å‚ç…§</param>
+/// <param name="backBuffIdx">ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ãƒ¼ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹</param>
 void Comm_Fence::Present(const SwapChain& swapChain, const uint8_t backBuffIdx) noexcept {
-	//ƒvƒŒƒ[ƒ“ƒg
+	//ãƒ—ãƒ¬ã‚¼ãƒ³ãƒˆ
 	swapChain.Get()->Present(1, 0);
-	//ƒtƒFƒ“ƒXXV
+	//ãƒ•ã‚§ãƒ³ã‚¹æ›´æ–°
 	queue.Get()->Signal(fence.GetFence(), next);
 	values.at(backBuffIdx) = next++;
 }

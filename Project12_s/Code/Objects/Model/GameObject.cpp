@@ -1,28 +1,37 @@
-#include "GameObject.h"
+ï»¿#include "GameObject.h"
 
 #include "../../Input/Input.h"
 #include <string>
 
-//ƒJƒƒ‰ì¬
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚«ãƒ¡ãƒ©ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false </returns>
 [[nodiscard]] bool GameObject::Create(const DXGIDevice& dxgiDevice) noexcept {
-	//’è”ƒoƒbƒtƒ@[ì¬
+	//å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ
 	if (!constant.CreateConstance(dxgiDevice, sizeof(ObjectData))) {
-		assert(false && "’è”ƒoƒbƒtƒ@[ì¬_¸”s");
+		assert(false && "å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//À•W“™‚Ìİ’è
-//êŠ@‰ñ“]@Ú“x
+/// <summary>
+/// åº§æ¨™ç­‰ã®è¨­å®š
+/// </summary>
+/// <param name="p">åº§æ¨™</param>
+/// <param name="r">å›è»¢</param>
+/// <param name="s">ã‚¹ã‚±ãƒ¼ã‚¹</param>
 void GameObject::Set(DirectX::XMFLOAT3 p, DirectX::XMFLOAT3 r, DirectX::XMFLOAT3 s) noexcept {
 	position = p;
 	rotation = r;
 	scale = s;
 }
 
-//XV
+/// <summary>
+/// æ›´æ–°
+/// </summary>
 void GameObject::Update() noexcept {
 	DirectX::XMFLOAT2 move{};
 	if (Input::Ins().PressKey('W')) {
@@ -60,7 +69,11 @@ void GameObject::Update() noexcept {
 	world *= gltfAxisCorrection;
 }
 
-//ƒ}ƒbƒv
+/// <summary>
+/// æƒ…å ±ã®æ›´æ–°
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="list">ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆå‚ç…§</param>
 void GameObject::Map(const DXGIDevice& dxgiDevice, const CommandList& list) noexcept {
 	constant.UpdateConst(ObjectData{ DirectX::XMMatrixTranspose(world) });
 
@@ -70,7 +83,10 @@ void GameObject::Map(const DXGIDevice& dxgiDevice, const CommandList& list) noex
 	list.Get()->SetGraphicsRootDescriptorTable(1, handle);
 }
 
-//ƒ|ƒWƒVƒ‡ƒ“‚Ìæ“¾
+/// <summary>
+/// åº§æ¨™ã®å–å¾—
+/// </summary>
+/// <returns>åº§æ¨™</returns>
 [[nodiscard]] DirectX::XMFLOAT3 GameObject::GetPos() const noexcept {
 	return position;
 }

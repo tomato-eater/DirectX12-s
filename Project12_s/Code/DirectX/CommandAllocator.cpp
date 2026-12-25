@@ -1,25 +1,29 @@
-#include "CommandAllocator.h"
+ï»¿#include "CommandAllocator.h"
 
 #include <cassert>
 
-//ƒAƒƒP[ƒ^[ì¬(•¡”)
-//DXGIƒfƒoƒCƒXQÆ@İ’è‚µ‚½‚¢‘®«
-//ì¬¬Œ÷Atrue
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ä½œæˆ
+/// </summary>
+/// <param name="dxgiDevice">DXGIãƒ‡ãƒã‚¤ã‚¹å‚ç…§</param>
+/// <param name="type">è¨­å®šã—ãŸã„å±æ€§</param>
+/// <returns>ä½œæˆæˆåŠŸ ? true : false</returns>
 [[nodiscard]] bool CommandAllocator::Create(const DXGIDevice& dxgiDevice, const D3D12_COMMAND_LIST_TYPE type) noexcept {
-	//ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[ì¬
+	//ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ä½œæˆ
 	if (FAILED(dxgiDevice.GetDevice()->CreateCommandAllocator(type, IID_PPV_ARGS(&commandAllocator)))) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[ì¬_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ä½œæˆ_å¤±æ•—");
 		return false;
 	}
 	return true;
 }
 
-//ƒAƒƒP[ƒ^[‚Ìæ“¾
-//ƒAƒƒP[ƒ^[ƒCƒ“ƒfƒbƒNƒX
-//ƒAƒƒP[ƒ^[‚Ìƒ|ƒCƒ“ƒ^[
+/// <summary>
+/// ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã®å–å¾—
+/// </summary>
+/// <returns>ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼ã®ãƒã‚¤ãƒ³ã‚¿ãƒ¼</returns>
 [[nodiscard]] ID3D12CommandAllocator* CommandAllocator::Get() const noexcept {
 	if (!commandAllocator) {
-		assert(false && "ƒRƒ}ƒ“ƒhƒAƒƒP[ƒ^[”z•z_¸”s");
+		assert(false && "ã‚³ãƒãƒ³ãƒ‰ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼é…å¸ƒ_å¤±æ•—");
 		return nullptr;
 	}
 	return commandAllocator.Get();
