@@ -9,7 +9,9 @@
 #include "../../../DirectX/Comm_Fence.h"
 #include <optional>
 
-//描画パーツ
+/// <summary>
+/// 描画パーツ
+/// </summary>
 struct RenderMesh {
 	D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};	//頂点バッファービュー
 	D3D12_VERTEX_BUFFER_VIEW texCoordView{};		//UVバッファービュー
