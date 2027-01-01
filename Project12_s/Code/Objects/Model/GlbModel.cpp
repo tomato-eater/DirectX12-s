@@ -14,8 +14,12 @@
 
 using Microsoft::WRL::ComPtr;
 
-// バッファからバイト列の先頭ポインタを取得するヘルパー関数
 namespace {
+	/// <summary>
+	/// バッファーからバイト列の先頭ポインタを取得する
+	/// </summary>
+	/// <param name="gltfBuffer">バッファ</param>
+	/// <returns>バイト列のポインター</returns>
 	const std::byte* GetBufferDataPtr(const fastgltf::Buffer& gltfBuffer) {
 		return std::visit([](const auto& arg) -> const std::byte* {
 			using T = std::decay_t<decltype(arg)>;
@@ -205,6 +209,7 @@ namespace {
 					size_t viewIdx = accessor.bufferViewIndex.value();
 					const auto& view = asset->bufferViews[viewIdx];
 					UINT stride = static_cast<UINT>(view.byteStride.value_or(fastgltf::getElementByteSize(accessor.type, accessor.componentType)));
+					
 
 					rMesh.normalView = {
 						.BufferLocation = buffer[viewIdx]->GetGPUVirtualAddress() + accessor.byteOffset,
@@ -212,7 +217,8 @@ namespace {
 						.StrideInBytes = stride
 					};
 				}
-			}
+			}			
+
 		}
 	}
 
@@ -222,6 +228,7 @@ namespace {
 
 	return true;
 }
+
 
 /// <summary>
 /// オブジェクト描画
@@ -233,15 +240,19 @@ void GlbModel::Draw(const DXGIDevice& dxgiDevice, const CommandList& list) noexc
 	const auto handleSize = dxgiDevice.GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 
 	for (const auto& mesh : renMesh) {
+		//頂点情報
 		if (mesh.vertexBufferView.SizeInBytes > 0) {
 			list.Get()->IASetVertexBuffers(0, 1, &mesh.vertexBufferView);
 		}
+		//テクスチャ情報
 		if (mesh.texCoordView.SizeInBytes > 0) {
 			list.Get()->IASetVertexBuffers(1, 1, &mesh.texCoordView);
 		}
+		//法線情報
 		if (mesh.normalView.SizeInBytes > 0) {
 			list.Get()->IASetVertexBuffers(2, 1, &mesh.normalView);
 		}
+		//インデックス情報
 		if (mesh.indexBufferView.SizeInBytes > 0) {
 			list.Get()->IASetIndexBuffer(&mesh.indexBufferView);
 		}

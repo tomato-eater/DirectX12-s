@@ -9,7 +9,7 @@
 using Microsoft::WRL::ComPtr;
 
 //ヒープの設定
-D3D12_HEAP_PROPERTIES SetHeapProp(const D3D12_HEAP_TYPE type) {
+static D3D12_HEAP_PROPERTIES SetHeapProp(const D3D12_HEAP_TYPE type) {
     D3D12_HEAP_PROPERTIES prop{
         .Type = type,
         .CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_UNKNOWN,
@@ -20,7 +20,7 @@ D3D12_HEAP_PROPERTIES SetHeapProp(const D3D12_HEAP_TYPE type) {
 }
 
 //リソースの設定
-D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
+static D3D12_RESOURCE_DESC SetResourceDesc(const UINT64 size) {
     D3D12_RESOURCE_DESC desc{
         .Dimension = D3D12_RESOURCE_DIMENSION_BUFFER,
         .Width = size,
