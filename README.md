@@ -18,11 +18,11 @@
 ## 工夫
 - GPUメモリへの事前データ転送による描画
   - 頂点・インデックスデータ等をあらかじめGPU側へ転送・配置することで、毎フレームのCPU-GPU間転送コストを削減し、描画するようにしました。
-  - [] Project12_s/Code/Object/Model 内の Temp/Model と GlbModel 
+  - Project12_s/Code/Object/Model 内の Temp/Model と GlbModel 
 
 - マウスの相対移動量による視点移動
   - 加速設定の影響を受けることなく、カメラが動くようにしました。
-  - [] Project12_s/Code 内の Window/Window や Input/Input 、 Objects/Camera/Camera
+  - Project12_s/Code 内の Window/Window や Input/Input 、 Objects/Camera/Camera
 
 
 ## 開発・ビルド環境
